@@ -1,0 +1,12 @@
+# obsah testů CERMAT a vše z něj odvozené: nikdy nezveřejňovat
+/src/
+/draft/
+/patch/
+/data/
+/dist/
+*.pdf
+*.png
+
+node_modules/
+.venv/
+__pycache__/

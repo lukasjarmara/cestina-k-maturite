@@ -1,0 +1,40 @@
+pravopis-oprav-text | Oprava chyb v textu | Vyhledání a oprava pravopisně chybně zapsaných slov v souvislém textu (otevřená úloha). | Pravopis
+pravopis-vety | Pravopis ve větách a slovech | Posouzení pravopisné správnosti vět, skupin slov nebo zápisu číslovek (výběr i ANO/NE). | Pravopis
+interpunkce | Interpunkce | Doplnění čárek do věty nebo souvětí, posouzení správnosti interpunkce. | Pravopis
+slovni-druhy | Slovní druhy | Určení slovního druhu, ohebnost, rozlišení spojky, předložky, částice. | Tvarosloví
+mluvnicke-kategorie | Mluvnické kategorie | Pád, číslo, rod, vzor, stupeň, osoba, způsob, slovesný rod, vid; určení nebo vypsání tvaru podle nich. | Tvarosloví
+tvary-slov | Správné tvary slov | Rozpoznání nebo oprava gramaticky chybného tvaru, volba náležitého spisovného tvaru při skloňování a časování. | Tvarosloví
+stavba-a-tvoreni-slov | Stavba a tvoření slov | Předpony, kořeny, přípony, příbuzná a základová slova, odvozování, přechylování, zpodstatňování, hlásky a slabiky. | Slovo a jeho význam
+vyznam-slov-a-frazemy | Význam slov a frazémy | Význam slova nebo pojmu v kontextu, mnohoznačnost, frazémy a ustálená spojení. | Slovo a jeho význam
+synonyma-antonyma | Synonyma a antonyma | Hledání a posuzování synonym, antonym, homonym v kontextu. | Slovo a jeho význam
+chybne-uzite-slovo | Významově nevhodné slovo | Nalezení slova, jehož význam neodpovídá kontextu, a výběr vhodné náhrady. | Slovo a jeho význam
+spisovnost-expresivita | Spisovnost a zabarvení slov | Slova a tvary spisovné, nespisovné, obecně české, expresivní, knižní, archaické, slangové. | Slovo a jeho význam
+vetne-cleny | Větné členy | Určování větných členů, přístavku, několikanásobných členů a skladebních závislostí. | Skladba
+souveti | Věta jednoduchá a souvětí | Věta jednoduchá, nebo souvětí, počet a druhy vět hlavních a vedlejších, významové poměry. | Skladba
+stavba-vety-chyby | Chyby ve stavbě věty | Syntaktické odchylky (kontaminace, zeugma, anakolut, atrakce, chybná shoda či slovosled) a volba skladebně bezchybné věty. | Skladba
+odkazovani | Odkazování v textu | Na které slovo či úsek textu odkazuje zájmeno nebo jiný výraz. | Skladba
+vyplyva-ano-ne | Vyplývá z textu: ano, nebo ne | Blok čtyř tvrzení ANO/NE ověřujících obsah výchozího textu. | Práce s textem
+vyplyva-vyber | Vyplývá z textu: výběr | Výběr možnosti odpovídající informacím v neuměleckém textu nebo tabulce. | Práce s textem
+tema-a-zamer | Téma a záměr autora | Téma, hlavní myšlenka, účel, adresát, hodnotící prvky, fakt, nebo názor. | Práce s textem
+razeni-textu | Řazení částí textu | Seřazení zpřeházených úseků textu podle návaznosti. | Práce s textem
+doplneni-textu | Doplnění vynechaného místa | Doplnění věty, otázky či slova, které se hodí do vynechaného místa podle kontextu. | Práce s textem
+sloh-styly-postupy | Styly, postupy a útvary | Funkční styl, slohový postup, slohový útvar, umělecký, nebo neumělecký text. | Práce s textem
+autori-dila | Autoři a díla | Poznávání spisovatelů a děl podle medailonků, ukázek, postav či časového zařazení. | Literatura
+smery | Umělecké směry a období | Literární směry, skupiny a umělecká období. | Literatura
+druhy-zanry | Literární druhy a žánry | Lyrika, epika, drama, próza, poezie a konkrétní žánry. | Literatura
+tropy-figury | Tropy a figury | Obrazné vyjádření a básnické prostředky (metafora, personifikace, aliterace, anafora, perifráze aj.). | Literatura
+vers-rym | Verš a rým | Druh rýmu, volný verš, přesah, počet slabik, výstavba básně. | Literatura
+vypravec-promluvy | Vypravěč, promluvy a kompozice | Typ vypravěče, přímá, nepřímá a další druhy řeči, časová kompozice. | Literatura
+interpretace | Porozumění uměleckému textu | Motivy, lyrický subjekt, jednání postav a skrytý význam v básni či próze (výběr). | Literatura
+
+ROZHODOVACÍ PRAVIDLA
+- Vynechané místo (*****): doplneni-textu jen tehdy, když rozhoduje kontext. Hledá-li se autor či dílo, směr, frazém podle významu, mluvnický tvar nebo zájmeno s odkazem, platí typ podle dané znalosti.
+- Čtveřice ANO/NE o obsahu textu, i uměleckého, je vždy vyplyva-ano-ne. Výběr A–D o obsahu: umělecký text interpretace, neumělecký text vyplyva-vyber. Čtveřice ANO/NE o jazykovém nebo literárním jevu patří k tomu jevu.
+- Chybná koncovka, pád, rod: tvary-slov. Nespisovnost, obecná čeština, expresivita, knižnost: spisovnost-expresivita. Psaní i/y, s/z, mě/mně, velkých písmen, číslovek: pravopis-vety.
+- Ptá-li se úloha, k čemu odkazuje zájmeno, je to odkazovani, i když chce i tvar.
+- Věta jednoduchá × souvětí spolu s větným členem: souveti. Samotné větné členy a závislosti: vetne-cleny.
+- Funkční styl, slohový postup, útvar, uměleckost textu: sloh-styly-postupy. Účel, adresát, fakt × názor, hodnocení: tema-a-zamer.
+- Zpodstatnělé slovo, předpona, kořen, slabika, hláska: stavba-a-tvoreni-slov.
+- Úloha o autorech, kde se rozhoduje podle směru nebo skupiny: smery. Současníci a zařazení do století: autori-dila.
+- Smíšená úloha o básni: vers-rym, když se aspoň polovina ptá na rým nebo verš, jinak tropy-figury. Literární druh nebo žánr má přednost před vypravěčem a autory.
+- Smíšené úlohy jinak: typ podle většiny podúloh, při shodě podle první.

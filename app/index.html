@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Čeština k maturitě</title>
+<meta name="claude:search" content="Procvičování didaktického testu z češtiny podle typů úloh, opakování chyb a celé testy nanečisto">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400;1,7..72,700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:light-dark(#ffffff,#17181a);
+  --plocha:light-dark(#f4f4f2,#202225);
+  --hrana:light-dark(#d6d6d2,#43464c);
+  --text:light-dark(#17181a,#ececea);
+  --tlum:light-dark(#5c5f64,#a9acb1);
+  --pero:light-dark(#1d3fbb,#9db1ff);
+  --perob:light-dark(#1d3fbb,#3f5fd8);
+  --perop:light-dark(#e8edfc,#28304e);
+  --ok:light-dark(#14703a,#74d195);
+  --okp:light-dark(#e3f3e8,#1c3526);
+  --zle:light-dark(#c01f2b,#ff938e);
+  --zlep:light-dark(#fce8e7,#43211f);
+  --ui:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --cteni:Literata,Georgia,"Times New Roman",serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.drzi{overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--text);font:400 1rem/1.5 var(--ui);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.01em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left;touch-action:manipulation}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pero);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.tl{color:var(--tlum)}
+.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1.5px solid var(--hrana);font-weight:600;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:var(--ground)}
+.btn.hl{background:var(--perob);border-color:var(--perob);color:#fff}
+.btn:disabled{color:var(--tlum);background:var(--plocha);border-color:transparent}
+.akce{display:flex;flex-wrap:wrap;gap:10px}
+
+/* přehled */
+.str{max-width:1120px;margin:0 auto;padding:40px 28px 56px}
+.uvod h1{font-size:2.1rem;letter-spacing:-.025em}
+.uvod>p{color:var(--tlum);margin-top:6px}
+.volby{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:24px 0 44px}
+.volby a{border-radius:12px;background:var(--plocha);padding:15px 18px;font-weight:650;line-height:1.3;display:grid;gap:3px;align-content:start}
+.volby a span{font-weight:400;font-size:.94rem;color:var(--tlum)}
+.volby .hl{background:var(--perob);color:#fff}.volby .hl span{color:#e2e8ff}
+.skupiny{columns:3;column-gap:44px}
+.skup{break-inside:avoid;padding-bottom:30px}
+.skup h2{font-size:1.18rem;margin-bottom:6px}
+.typ{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 10px;margin:0 -10px;border-radius:8px;line-height:1.3}
+.typ span:first-child{flex:1}
+.typ .num{color:var(--tlum);font-size:.94rem;flex:none}
+.mira{width:44px;height:6px;border-radius:3px;background:var(--hrana);display:flex;overflow:hidden;flex:none}
+.mira i{background:var(--ok)}.mira i+i{background:var(--zle)}
+.pata{color:var(--tlum);font-size:.9rem;max-width:72ch;display:grid;gap:4px;padding-top:10px}
+
+/* hlavička */
+.lista{display:flex;align-items:center;gap:6px;min-height:56px;padding:4px 16px 4px 8px;background:var(--ground)}
+.ik{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:none}
+.lista .n{flex:1;min-width:0}
+.lista h1{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista .n p{font-size:.84rem;color:var(--tlum);line-height:1.3}
+.poc{min-height:44px;padding:0 12px;border-radius:10px;font-weight:600;font-variant-numeric:tabular-nums;flex:none;background:var(--plocha)}
+.cas{font-weight:650;font-variant-numeric:tabular-nums;padding:0 8px}
+.pokrok{height:3px;background:var(--hrana)}.pokrok i{display:block;height:100%;background:var(--pero)}
+dialog{border:0;border-radius:16px;padding:22px;background:var(--ground);color:var(--text);width:min(520px,calc(100vw - 28px));max-height:82vh;overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog .r{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+dialog h2{font-size:1.15rem}
+.mriz{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.mriz button{height:46px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums;background:var(--plocha)}
+.mriz .ok{background:var(--okp);color:var(--ok)}
+.mriz .zle{background:var(--zlep);color:var(--zle)}
+.mriz .ma{background:var(--perop);color:var(--pero)}
+.mriz [aria-current=true]{box-shadow:inset 0 0 0 2px var(--text)}
+
+/* úloha: stránka se neposouvá, posouvá se text a otázka zvlášť */
+.cv{position:fixed;inset:0 0 auto;height:var(--vh,100dvh);display:flex;flex-direction:column;overflow:hidden}
+.telo{flex:1;min-height:0;display:flex;flex-direction:column}
+.vtext{flex:1 1 0;min-height:24%;overflow:auto;overscroll-behavior:contain;background:var(--plocha);padding:18px 20px 26px;font:400 1.06rem/1.55 var(--cteni);position:relative}
+.vtext.pise{padding-bottom:50vh}
+.vtext section{max-width:64ch;margin:0 auto}
+.vtext section+section{margin-top:24px}
+.vtext h3{font:700 .98rem/1.3 var(--ui);margin-bottom:6px}
+.vtext section>div{white-space:pre-line}
+.delic{flex:none;height:44px;display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;padding:0 18px;touch-action:none;cursor:row-resize;border-top:1px solid var(--hrana);font-size:.92rem;font-weight:600;color:var(--pero);width:100%}
+.delic i{grid-column:2;height:4px;border-radius:2px;background:var(--hrana)}
+.delic span{justify-self:end}
+.ukol{display:flex;flex-direction:column;min-height:0;flex:0 1 auto}
+.s-textem .ukol{max-height:60%}.s-textem.po .ukol{max-height:74%}
+.otazka{overflow:auto;overscroll-behavior:contain;padding:20px 18px 18px;min-height:0;flex:0 1 auto;position:relative}
+.s-textem .otazka{padding-top:0}
+.telo[data-m=text] .ukol{flex:0 0 auto;max-height:104px}
+.telo[data-m=text] .dole{display:none}
+.telo[data-m=ruka] .vtext{flex:0 0 var(--dil);min-height:0}
+.telo[data-m=ruka] .ukol{flex:1 1 0;max-height:none}
+.telo[data-m=ruka] .otazka{flex:1}
+.zad{font-size:1.1rem;font-weight:650;line-height:1.42;white-space:pre-line;letter-spacing:0;outline:0}
+.pozn{color:var(--tlum);font-size:.94rem;margin-top:6px;white-space:pre-line}
+.odpovedi{margin-top:16px;display:grid;gap:8px}
+.moz{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;width:100%;min-height:48px;padding:11px 14px;border-radius:10px;border:1.5px solid var(--hrana);background:var(--ground)}
+.moz>b{font-weight:700}
+.moz>span{white-space:pre-line}
+.moz[aria-pressed=true]{border-color:var(--pero);background:var(--perop)}
+.moz.ok{border-color:var(--ok);background:var(--okp)}.moz.ok>b{color:var(--ok)}
+.moz.zle{border-color:var(--zle);background:var(--zlep)}.moz.zle>b{color:var(--zle)}
+.moz.jinde{color:var(--tlum)}
+.moz small{display:block;font-size:.88rem;color:var(--tlum)}
+@media (hover:hover){.moz:not(:disabled):hover,.typ:hover,.volby a:not(.hl):hover,.btn:not(.hl,:disabled):hover,.poc:hover,.ik:hover,.anne button:not(:disabled):hover{background:color-mix(in oklab,var(--text) 8%,var(--ground))}.btn.hl:hover,.volby .hl:hover{background:color-mix(in oklab,var(--perob) 86%,#000)}}
+.pod{padding:12px 0}
+.pod+.pod{border-top:1px solid var(--hrana)}
+.pod .t{white-space:pre-line;min-width:0}
+.pod .t em{font-style:normal;font-weight:700;margin-right:6px}
+.an{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start}
+.anne{display:flex;border:1.5px solid var(--hrana);border-radius:10px;overflow:hidden}
+.anne button{min-width:50px;height:44px;text-align:center;font-weight:600}
+.anne button+button{border-left:1.5px solid var(--hrana)}
+.anne [aria-pressed=true]{background:var(--perob);color:#fff}
+.anne .ok{background:var(--okp);color:var(--ok)}
+.anne .zle[aria-pressed=true]{background:var(--zlep);color:var(--zle);text-decoration:line-through}
+.pv{grid-column:1/-1;font-size:.97rem;white-space:pre-line;color:var(--tlum)}
+.pv.zle{color:var(--text);border-radius:8px;background:var(--zlep);padding:9px 12px}
+.pv summary{cursor:pointer;min-height:32px;color:var(--ok);font-weight:600}
+.prir{display:grid;gap:8px;margin-top:10px}
+.vybrano{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;width:100%;margin-top:6px;padding:10px 14px;border-radius:10px;background:var(--perop);min-height:44px}
+.vybrano.nic{display:block;background:var(--plocha);color:var(--tlum)}
+.vybrano.ok{background:var(--okp)}.vybrano.zle{background:var(--zlep)}.vybrano.zle>span{text-decoration:line-through}
+.slozene{display:grid;gap:4px;border-left:3px solid var(--pero);padding-left:8px}
+.slozene:empty{display:none}
+.slozene .moz{border-color:transparent;background:var(--perop)}
+.slozene .moz.ok{background:var(--okp)}.slozene .moz.zle{background:var(--zlep)}
+.vst{display:grid;gap:8px;max-width:440px}
+.pod .vst{margin-top:8px}
+.vst input{width:100%;min-height:48px;font-size:1.06rem;padding:8px 14px;border:1.5px solid var(--hrana);border-radius:10px;background:var(--ground);font-weight:600;color:var(--pero)}
+.vst input:focus,.vst input.akt{outline:0;border-color:var(--pero);box-shadow:0 0 0 1px var(--pero)}
+.vst input.ok{border-color:var(--ok);background:var(--okp);color:var(--ok);box-shadow:none}
+.vst input.zle{border-color:var(--zle);background:var(--zlep);color:var(--zle);box-shadow:none}
+.spr{margin-top:8px}.spr b{color:var(--ok)}
+/* slova v textu, na která se dá klepnout */
+.w{cursor:pointer;border-radius:4px;padding:3px 0}
+@media (hover:hover){.w:hover{background:var(--perop);box-shadow:0 0 0 2px var(--perop)}}
+.w.x{background:var(--perob);color:#fff;box-shadow:0 0 0 2px var(--perob)}
+.w s,.o s{color:var(--tlum);text-decoration-thickness:1.5px}
+.w b{color:var(--pero)}
+.o b{font-weight:700}.o.ok b{color:var(--ok)}.o.zle b{color:var(--zle)}
+.o{border-radius:4px;padding:2px 3px}.o.ok{background:var(--okp)}.o.zle{background:var(--zlep)}
+.vtext input{font:inherit;font-weight:700;color:var(--pero);background:var(--ground);border:0;border-radius:6px;box-shadow:0 0 0 2px var(--pero);padding:1px 6px;margin:0 2px;max-width:100%;field-sizing:content;min-width:3ch;outline:0}
+.oprava .vtext{flex:0 1 auto;background:var(--ground);line-height:1.95;font-size:1.1rem;padding-top:6px}
+.oprava .navod{padding:14px 20px 12px;flex:none}
+.oprava .navod>*,.oprava .vtext section{max-width:688px;margin-inline:auto}
+.oprava .ukol{flex:none;max-height:46%}
+
+.dole{flex:none;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--hrana);background:var(--ground);display:grid;gap:10px}
+.dole .r{display:flex;gap:10px;align-items:center}
+.dole .r .hl{flex:1}
+.dalsi{margin-top:14px}
+.dole.hot{background:var(--zlep);border-color:transparent}.dole.hot.ok{background:var(--okp)}
+.verd{font-weight:700;font-size:1.1rem;color:var(--zle)}.ok>.verd{color:var(--ok)}
+.vysl{max-height:34vh;overflow:auto;white-space:pre-line;font-size:.98rem}
+.dole.hot .btn:not(.hl){background:transparent;border-color:color-mix(in oklab,var(--text) 35%,transparent)}
+pre{font:600 1rem/1.25 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;overflow:auto}
+table{border-collapse:collapse;margin:10px 0;font:400 .97rem/1.4 var(--ui);white-space:normal}
+td{border:1px solid var(--hrana);padding:6px 10px;vertical-align:top}
+.pod img{display:block;max-width:100%;height:auto;margin-top:8px;border-radius:8px}
+
+/* bez textu a oprava: tlačítka hned pod obsahem */
+.jen .telo,.oprava .telo{width:100%;max-width:760px;margin:0 auto}
+@media (max-width:899px){.jen .ukol{flex:1}.jen .otazka{flex:1}.oprava .vtext{flex:1}}
+@media (min-width:900px){
+  .lista{padding:4px 24px 4px 16px}
+  .s-textem .telo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .s-textem .vtext{padding:32px 44px 48px;font-size:1.12rem;line-height:1.68}
+  .s-textem .vtext section{margin-left:auto;margin-right:0}
+  .delic{display:none}
+  .s-textem .ukol,.s-textem.po .ukol{max-height:none;max-width:660px;width:100%}
+  .dole.kratka{grid-template-columns:1fr auto;align-items:center}
+  .telo[data-m=text] .dole{display:grid}
+  .s-textem .otazka{padding:32px 36px 20px}
+  .dole{padding:14px 36px 20px;border-top:0}
+  .dole.hot{margin:0 24px 20px;padding:18px;border-radius:12px}
+  .dole .r .hl{flex:0 0 auto;min-width:170px;margin-left:auto}
+  .jen .otazka{padding:36px 36px 18px}
+  .zad{font-size:1.2rem}
+  .oprava .navod{padding:32px 36px 14px}.oprava .vtext{padding:6px 36px 20px}
+}
+/* testy a výsledek */
+.uzke{max-width:760px}
+.uzke>*+*{margin-top:26px}
+.uzke h2{font-size:1.18rem;margin-bottom:10px}
+.velke{font-size:1.15rem;line-height:1.45;max-width:56ch}
+.rok{display:flex;align-items:center;gap:16px;padding:5px 0}
+.rok h2{font-size:1.18rem;margin:0;width:52px;font-variant-numeric:tabular-nums}
+.rok .t{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;flex:1}
+.rok a{min-height:48px;padding:8px 14px;border-radius:10px;background:var(--plocha);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;line-height:1.2}
+.rok a span{color:var(--pero)}
+.skore{font-size:4rem;font-weight:750;line-height:1;letter-spacing:-.04em}
+.skore small{font-size:1.5rem;letter-spacing:-.01em;color:var(--tlum);font-weight:600}
+.skore.ok{color:var(--ok)}.skore.zle{color:var(--zle)}
+.skore+p{margin-top:12px}.skore~.akce{margin-top:20px}
+.hlas{background:var(--perop);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+@media (max-width:1000px){.skupiny{columns:2}}
+@media (max-width:640px){
+  .str{padding:24px 18px 40px}
+  .uvod h1{font-size:1.75rem}
+  .volby{grid-template-columns:1fr 1fr;margin:18px 0 30px}.volby .siroke{grid-column:1/-1}
+  .volby a{padding:13px 14px}
+  .skupiny{columns:1}.skup{padding-bottom:22px}
+  .rok{gap:10px}.rok a{padding:8px 10px;column-gap:4px}
+  .rok .t{grid-auto-flow:row;grid-template-columns:1fr 1fr}.rok a:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (prefers-reduced-motion:no-preference){.moz,.btn,.anne button{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<main id="app"><p class="str" role="status">Načítám úlohy…</p></main>
+<script type="application/json" id="data"></script>
+<script>
+"use strict";
+let D,Q={},T={},TY={};                       // data, úlohy, testy, typy
+let S={p:{},ex:{},sess:null,test:null};      // postup, nejlepší výsledky, drilování, rozdělaný test
+const $=(s,e=document)=>e.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=s=>esc(s).replace(/&lt;(\/?[biu])&gt;/g,'<$1>');
+const blok=s=>/^ {1,}\S/m.test(s||'')&&/\S {2,}\S/.test(s)?`<pre>${f(s)}</pre>`:f(s).replace(/(?:^|\n)((?:[^\n]* \| [^\n]*(?:\n|$))+)/g,(_,t)=>`<table>${t.trim().split('\n').map(l=>`<tr>${l.split(' | ').map(b=>`<td>${b}</td>`).join('')}</tr>`).join('')}</table>`);
+const bodu=n=>n+(n===1?' bod':n>1&&n<5?' body':' bodů');
+const ul=n=>n+(n===1?' úloha':n>1&&n<5?' úlohy':' úloh');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ukládání */
+const KEY='cjl-maturita';
+let tick;
+function uloz(){clearTimeout(tick);tick=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},150)}
+function nacti(o){if(o&&o.p)S={...S,...o}}
+try{nacti(JSON.parse(localStorage.getItem(KEY)))}catch{}
+let ref=null,fronta=Promise.resolve();
+function posli(id,v){if(ref)fronta=fronta.then(()=>ref.doc(id).set(v)).catch(()=>{})}
+async function sync(){
+  try{
+    const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    const id=db&&user&&await user.id(); if(!id)return;
+    const r=db.collection('data/users/'+id), s=await r.limit(1000).get(), cizi={};
+    s.docs.forEach(d=>{const v=d.data();cizi[d.id]=v;
+      const m=d.id.startsWith('test-')?S.ex:S.p,k=d.id.replace('test-','');
+      if(!m[k]||m[k].t<v.t)m[k]={...v}});
+    ref=r;
+    if(!s.metadata.fromCache){
+      for(const[k,v]of Object.entries(S.p))if(!cizi[k]||cizi[k].t<v.t)posli(k,v);
+      for(const[k,v]of Object.entries(S.ex))if(!cizi['test-'+k]||cizi['test-'+k].t<v.t)posli('test-'+k,v);
+    }
+    uloz(); if(!location.hash||location.hash==='#prehled')kresli();
+  }catch{}
+}
+function zapis(id,ok){const v={o:ok?1:0,t:Date.now(),n:(S.p[id]?.n||0)+1};S.p[id]=v;uloz();posli(id,v)}
+
+/* vyhodnocení */
+const norm=(s,presne)=>{s=String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').replace(/^[„"'(]+|[“”"').,;!?]+$/g,'').replace(/[–—]/g,'-');
+  return presne?s:s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+function slova(odp,dano,presne,staci){       // [zásahy po polích, počet chyb]
+  const zb=odp.map(v=>v.map(x=>norm(x,presne))), hit=dano.map(()=>false);
+  dano.forEach((d,i)=>{const n=norm(d,presne);if(!n)return;
+    const j=zb.findIndex(v=>v&&v.includes(n));if(j>=0){hit[i]=true;zb[j]=null}});
+  const h=hit.filter(Boolean).length, chce=staci||odp.length;
+  const navic=dano.filter((d,i)=>norm(d,presne)&&!hit[i]).length;
+  return {hit,chyb:Math.max(0,chce-h)+navic};
+}
+const casti=q=>q.pod?.length?q.pod:[q];
+const poli=(q,x)=>x.staci||q.staci||x.odp.length;
+function hodnot(q,a){                        // {b: body, ok, casti}
+  if(q.forma==='vyber'){const ok=a===q.odp;return{b:ok?q.body:0,ok}}
+  if(q.forma==='serad'){const ok=(a||[]).join()===q.odp.join();return{b:ok?q.body:0,ok}}
+  if(q.forma==='an'||q.forma==='prirad'){
+    const n=q.pod.filter(x=>a?.[x.id]===x.odp).length,v=q.pod.length;
+    return{ok:n===v,b:q.forma==='an'?Math.max(0,q.body-(v-n)):Math.round(q.body*n/v)};
+  }
+  const cs=casti(q),vah=cs.map(x=>x.odp.length),suma=vah.reduce((m,x)=>m+x,0);let b=0;
+  const r=cs.map((x,i)=>{const s=slova(x.odp,a?.[i]||[],q.presne,x.staci||q.staci);
+    const max=q.body%cs.length?q.body*vah[i]/suma:q.body/cs.length;if(s.hit.some(Boolean))b+=Math.max(0,max-s.chyb);return s});
+  return{b:Math.round(b),ok:r.every(s=>!s.chyb),casti:r};
+}
+function vyplneno(q,a){
+  if(a==null)return 0;
+  if(q.forma==='vyber')return 1;
+  if(q.forma==='serad')return a.length===q.odp.length?1:a.length?.5:0;
+  if(q.forma==='otevrena'){return casti(q).some((x,i)=>a[i]?.some(v=>v&&v.trim()))?1:0}
+  const n=Object.keys(a).length;return n===q.pod.length?1:n?.5:0;
+}
+
+/* vykreslení úlohy */
+let minule='', akt=null, otevr=null, verdikt=null;      // akt = políčko, kam jde slovo z textu; otevr = otevřené tvrzení u přiřazování
+const jeOprava=q=>!!q.spatne;
+const podText=x=>x.obr?`<img src="${x.obr}" alt="${esc(x.popis||'')}" width="260">`:blok(x.text);
+const holy=s=>String(s).replace(/<[^>]+>/g,'');
+const SLOVO=/\p{L}+(?:-\p{L}+)*/gu;
+let slovaTextu=[];
+function poSlovech(html,fn){                   // obalí každé slovo textu
+  return html.split(/(<[^>]+>|&#?\w+;)/).map((k,i)=>i%2?k:k.replace(SLOVO,s=>{const n=slovaTextu.push(s)-1;return fn(s,n)})).join('')}
+function slovoOpravy(q,a,hot,s,n){
+  const v=a?.w?.[n],j=q.spatne.indexOf(s);
+  if(!hot)return `<span class="w" role="button" tabindex="${n?-1:0}" data-a="slovo" data-n="${n}">${v?`<s>${esc(s)}</s> <b>${esc(v)}</b>`:esc(s)}</span>`;
+  if(j>=0)return v&&q.odp[j].includes(oprav(q,s,v))?`<span class="o ok"><s>${esc(s)}</s> <b>${esc(v)}</b></span>`:`<span class="o zle">${v?`<s>${esc(v)}</s>`:`<s>${esc(s)}</s>`} <b>${esc(q.odp[j][0])}</b></span>`;
+  return v?`<span class="o zle"><s>${esc(v)}</s> <b>${esc(s)}</b></span>`:esc(s)}
+// klíč píše slova malým písmenem, i když v textu stojí na začátku věty
+const oprav=(q,s,v)=>{const m=v[0].toLowerCase()+v.slice(1);return !q.odp.flat().includes(v)&&q.odp.flat().includes(m)&&s[0]!==s[0].toLowerCase()?m:v};
+const htmlTexty=(q,a,hot)=>{
+  slovaTextu=[];if(!q.texty.length)return'';
+  const vyb=new Set((a?.t||[]).map(x=>x[2]));
+  const sl=jeOprava(q)?(s,n)=>slovoOpravy(q,a,hot,s,n):q.tuk&&!hot?(s,n)=>`<span class="w${vyb.has(n)?' x':''}" data-a="tuk" data-n="${n}">${s}</span>`:null;
+  return `<article class="vtext" id="vtext" tabindex="-1" aria-label="Výchozí text">${q.texty.map(id=>{const x=T[q.t].texty[id],h=blok(x.html);
+    return `<section>${x.nadpis?`<h3>${f(x.nadpis)}</h3>`:''}<div>${sl?poSlovech(h,sl):h}</div></section>`}).join('')}</article>`};
+const NAV=['','jednu chybu','dvě chyby','tři chyby','čtyři chyby'];
+const pozn=q=>{const p=q.forma==='otevrena'?(q.pozn||'').replace(/^\(|\)$/g,'').split(/(?<=\.)\s+/).filter(v=>!/^(Za chybu|Chybějící dílčí|Zápis jak|Maximální dosaž|Doporučení|Netipujte|Opravte pouze)/.test(v)).join(' '):q.pozn;return p?`<p class="pozn">${f(p)}</p>`:''};
+function navodOpravy(q){
+  const p=holy(q.pozn||'').replace(/^\(|\)$/g,'').split(/(?<=\.)\s+/).filter(v=>/zapsán[aoy]? správně|napsán[aoy]? správně|není chybné/.test(v)).join(' ');
+  return `<div class="navod"><h2 class="zad" id="zad" tabindex="-1">Najděte ${q.kde||'v textu'} ${NAV[q.odp.length]}. Klepněte na slovo a přepište ho.</h2>${p?`<p class="pozn">${esc(p)}</p>`:''}</div>`}
+const moz=(l,t,{st='',p,on=false,dis=false,akce='v',znak=l,maly=''})=>`<button class="moz ${st}" data-a="${akce}" data-v="${l}"${p?` data-p="${esc(p)}"`:''} aria-pressed="${on}"${dis?' disabled':''}><b>${znak}</b><span>${f(t)}${maly?`<small>${maly}</small>`:''}</span></button>`;
+function htmlOdpovedi(q,a,hot,r,uzn){
+  if(q.forma==='vyber')return Object.entries(q.moznosti).map(([l,t])=>moz(l,t,{st:hot?(l===q.odp?'ok':l===a?'zle':'jinde'):'',on:a===l,dis:hot})).join('');
+  if(q.forma==='serad'){
+    const z=a||[];
+    if(hot)return `<div class="slozene">${q.odp.map((l,i)=>moz(l,q.moznosti[l],{st:z[i]===l?'ok':'zle',dis:true,akce:'s',znak:i+1,maly:z[i]===l?'':z.includes(l)?`Dali jste na ${z.indexOf(l)+1}. místo`:''})).join('')}</div>`;
+    return `<div class="slozene">${z.map((l,i)=>moz(l,q.moznosti[l],{on:true,akce:'s',znak:i+1})).join('')}</div>`+Object.entries(q.moznosti).filter(([l])=>!z.includes(l)).map(([l,t])=>moz(l,t,{akce:'s'})).join('')}
+  if(q.forma==='an')return `<div>${q.pod.map(x=>{const v=a?.[x.id],dobre=v===x.odp;
+    return `<div class="pod an" data-pod="${esc(x.id)}"><div class="t"><em>${esc(x.id)}</em>${podText(x)}</div><div class="anne" role="group" aria-label="${esc(x.id)}">${['A','N'].map(l=>`<button class="${hot?(l===x.odp?'ok':v===l?'zle':''):''}" data-a="p" data-p="${esc(x.id)}" data-v="${l}" aria-pressed="${v===l}"${hot?' disabled':''}>${l==='A'?'Ano':'Ne'}</button>`).join('')}</div>${hot&&x.vysv?dobre?`<details class="pv"><summary>Správně, proč?</summary>${f(x.vysv)}</details>`:`<p class="pv zle">${f(x.vysv)}</p>`:''}</div>`}).join('')}</div>`;
+  if(q.forma==='prirad'){
+    const kdo=l=>q.pod.find(y=>a?.[y.id]===l)?.id;
+    if(!hot&&otevr===null)otevr=q.pod.find(x=>!a?.[x.id])?.id||'';
+    return `<div>${q.pod.map(x=>{const v=a?.[x.id];let o='';
+      if(hot)o=(v&&v!==x.odp?`<p class="vybrano zle"><b>${v}</b><span>${f(q.moznosti[v])}</span></p>`:'')+`<p class="vybrano ok"><b>${x.odp}</b><span>${f(q.moznosti[x.odp])}</span></p>`+(x.vysv?`<p class="pv" style="margin-top:8px">${f(x.vysv)}</p>`:'');
+      else if(otevr===x.id)o=`<div class="prir">${Object.entries(q.moznosti).map(([l,t])=>{const k=kdo(l);return moz(l,t,{akce:'p',p:x.id,on:v===l,st:k&&k!==x.id?'jinde':'',maly:k&&k!==x.id?`Teď u ${esc(k)}`:''})}).join('')}</div>`;
+      else o=`<button class="vybrano${v?'':' nic'}" data-a="otevri" data-v="${esc(x.id)}">${v?`<b>${v}</b><span>${f(q.moznosti[v])}</span>`:'Vybrat'}</button>`;
+      return `<div class="pod" data-pod="${esc(x.id)}"><div class="t"><em>${esc(x.id)}</em>${podText(x)}</div>${o}</div>`}).join('')}</div>`}
+  const mista=casti(q).flatMap((x,i)=>Array.from({length:poli(q,x)},(_,j)=>[i,j]));
+  if(q.tuk&&!hot&&!akt)akt=(mista.find(([i,j])=>!a?.[i]?.[j])||mista[0]).join();
+  return `<div>${casti(q).map((x,i)=>{
+    const n=poli(q,x),d=a?.[i]||[],c=r?.casti?.[i],spr=x.odp.map(v=>v.join(' / ')).join(', ');
+    return `<div class="${q.pod?.length?'pod':''}">${q.pod?.length?`<div class="t"><em>${esc(x.id)}</em>${podText(x)}</div>`:''}<div class="vst">${Array.from({length:n},(_,j)=>
+      `<input data-i="${i}" data-j="${j}" value="${esc(d[j]||'')}" aria-label="Odpověď ${q.pod?.length?esc(x.id)+' ':''}${n>1?j+1:''}" class="${hot?(c?.hit[j]||uzn?'ok':'zle'):q.tuk&&akt===i+','+j?'akt':''}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"${hot?' readonly':''}>`).join('')}</div>${hot&&(c?.chyb||uzn)?`<p class="spr">Správně: <b>${esc(spr)}</b></p>`:''}${hot&&q.pod?.length&&x.vysv?`<p class="pv" style="margin-top:6px">${f(x.vysv)}</p>`:''}</div>`}).join('')}</div>`;
+}
+function htmlVerdikt(q,a,r,uzn){
+  const ok=r.ok||uzn,cast=!ok&&r.b>0;let h=ok?'Správně':cast?`Částečně správně, ${bodu(r.b)} z ${q.body}`:q.forma==='vyber'?`Špatně, správně je ${q.odp}`:'Špatně';
+  if(jeOprava(q)&&!ok){const n=r.casti[0].hit.filter(Boolean).length,m=(a?.[0]||[]).length-n;h=`Opravili jste ${n} z ${q.odp.length}`+(m>0?`, ${m} navíc nebo špatně`:'')}
+  return `<p class="verd" role="status">${h}</p>${q.vysv?`<div class="vysl" id="vysl" tabindex="0">${f(q.vysv)}</div>`:''}`}
+const IK=(d,n=22)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const mrizHtml=(ids,i,st)=>`<div class="mriz">${ids.map((id,j)=>{const[c,p]=st(id);return `<button data-a="jdi" data-v="${j}" class="${c}" aria-current="${i===j}" aria-label="Úloha ${j+1}${p?', '+p:''}">${j+1}</button>`}).join('')}</div>`;
+const lista=(kam,nadpis,pod='',vpravo='')=>`<header class="lista"><a class="ik" href="#${kam}" aria-label="Zpět">${IK('M15 5l-7 7 7 7')}</a><div class="n"><h1>${nadpis}</h1>${pod?`<p>${pod}</p>`:''}</div>${vpravo}</header>`;
+/* celá obrazovka úlohy: hlavička, text, otázka, spodní lišta */
+function obrazovka({q,a,hot,r,uzn,kam,nadpis,ids,i,st,cas='',tlac,pred='',skok,konec=''}){
+  document.body.classList.add('drzi');
+  if(skok){akt=null;otevr=null}
+  const drz=skok?null:[$('#vtext')?.scrollTop||0,$('#otazka')?.scrollTop||0],telo=$('.telo');
+  const m=!skok&&telo?[telo.dataset.m,telo.style.cssText]:['',''];
+  const txt=htmlTexty(q,a,hot),op=jeOprava(q);
+  const dole=!tlac?'':`<footer class="dole${hot&&!q.vysv?' kratka':''}${hot?' hot'+(r.ok||uzn?' ok':''):''}">${hot?htmlVerdikt(q,a,r,uzn):''}<div class="r">${tlac}</div></footer>`;
+  app.innerHTML=`<div class="cv ${hot?'po ':''}${op?'oprava':txt?'s-textem':'jen'}">${lista(kam,nadpis,`${esc(T[q.t].nazev)}, úloha ${q.c}, ${bodu(q.body)}`,`${cas}<button class="poc" data-a="mapa" aria-label="Úloha ${i+1} z ${ids.length}, zobrazit všechny">${i+1} / ${ids.length}</button>`)}<div class="pokrok"><i style="width:${(i+1)/ids.length*100}%"></i></div>
+  <div class="telo" data-m="${m[0]}" style="${m[1]}">${op?`${navodOpravy(q)}${pred}${txt}<section class="ukol" id="uloha">${dole}</section>`:
+  `${txt}${txt?`<button class="delic" data-a="delic" aria-expanded="${m[0]==='text'}"><i></i><span>${m[0]==='text'?'Zpět k otázce':'Zvětšit text'}</span></button>`:''}<section class="ukol" id="uloha"><div class="otazka" id="otazka">${pred}<h2 class="zad" id="zad" tabindex="-1">${blok(q.zadani)}</h2>${pozn(q)}${q.tuk&&!hot?'<p class="pozn">Slovo stačí vybrat klepnutím v textu.</p>':''}<div class="odpovedi">${htmlOdpovedi(q,a,hot,r,uzn)}</div>${konec}</div>${dole}</section>`}</div></div>
+  <dialog id="mapa" aria-label="Všechny úlohy"><div class="r"><h2>Přejít na úlohu</h2><button class="ik" data-a="zavri" aria-label="Zavřít">${IK('M6 6l12 12M18 6L6 18')}</button></div>${mrizHtml(ids,i,st)}</dialog>`;
+  const v=$('#vtext'),o=$('#otazka'),klic=q.t+q.texty.join();
+  if(drz){if(v)v.scrollTop=drz[0];if(o)o.scrollTop=drz[1]}
+  else{if(v&&klic===minule[0])v.scrollTop=minule[1];
+    else if(v&&q.kde){const z=/druhé části/.test(q.kde)&&($$('section',v)[1]||[...$$('b',v)].find(b=>b.textContent==='2'||b.textContent==='(2)'));if(z)v.scrollTop+=z.getBoundingClientRect().top-v.getBoundingClientRect().top-16}}
+  if(v){minule=[klic,v.scrollTop];v.onscroll=()=>{minule=[klic,v.scrollTop]}}
+}
+const $$=(s,e=document)=>e.querySelectorAll(s);
+const videt=(el,blok='nearest')=>{const o=el?.closest('.otazka,.vtext');if(!o)return;const a=el.getBoundingClientRect(),b=o.getBoundingClientRect();
+  let d=blok==='start'||a.height>b.height?a.top-b.top-10:a.bottom>b.bottom?a.bottom-b.bottom+12:a.top<b.top?a.top-b.top-10:0;
+  if(d)o.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const poVyhodnoceni=q=>{videt(jeOprava(q)?$('.o'):$('.moz.ok:not(.slozene *),.pv.zle,.vybrano.zle')?.closest('.pod')||$('.moz.ok:not(.slozene *)'),jeOprava(q)?'start':'nearest')};
+const obyc=()=>{document.body.classList.remove('drzi');minule='';scrollTo({top:0,behavior:'instant'})};
+const stavP=o=>o==null?['','']:o?['ok','správně']:['zle','špatně'];
+
+/* přehled */
+function stat(ids){let o=0,z=0;ids.forEach(id=>{const p=S.p[id];if(p)p.o?o++:z++});return{o,z,n:ids.length}}
+const typRadek=t=>{const s=stat(TY[t.id].ids),d=s.o+s.z;return `<li><a class="typ" href="#typ-${t.id}"><span>${esc(t.nazev)}</span>${d?`<span class="mira" aria-hidden="true"><i style="width:${s.o/s.n*100}%"></i><i style="width:${s.z/s.n*100}%"></i></span>`:''}<span class="num"${d?` aria-label="správně ${s.o} z ${s.n}"`:''}>${d?s.o+' / ':''}${s.n}</span></a></li>`};
+const chyby=()=>Object.keys(S.p).filter(id=>Q[id]&&!S.p[id].o).sort((a,b)=>S.p[a].t-S.p[b].t);
+const roky=()=>{const r=D.testy.map(t=>t.id.slice(0,4)).sort(),a=r[0],b=r[r.length-1];return a===b?a:a+'–'+b};
+function prehled(){
+  const s=stat(Object.keys(Q)),x=S.sess,roz=x&&!x.konec&&x.key.startsWith('typ-')&&TY[x.key.slice(4)]&&Object.keys(x.od).length;
+  app.innerHTML=`<div class="str"><div class="uvod"><h1>Čeština k&nbsp;maturitě</h1><p class="num celek">${s.o||s.z?`Správně máte ${s.o} z ${ul(s.n)}`:ul(s.n)+(D.ukazka?' na ukázku':' z testů CERMAT '+roky())}</p></div>
+  <nav class="volby" aria-label="Začít">${roz?`<a class="hl siroke" href="#${x.key}">${esc(TY[x.key.slice(4)].nazev)}<span>Pokračovat úlohou ${x.i+1} z ${x.ids.length}</span></a>`:''}<a class="${roz?'':'hl siroke'}" href="#mix">Náhodná směs<span>${ul(Math.min(20,s.n))}</span></a>${s.z?`<a href="#chyby">Opakovat chyby<span>${ul(s.z)}</span></a>`:''}${D.ukazka?'':`<a class="${!roz===!s.z?'siroke':''}" href="#testy">${S.test?`Rozdělaný test<span>zbývá ${cas(LIMIT-S.test.s)}</span>`:'Celý test<span>85 minut</span>'}</a>`}</nav>
+  <div class="skupiny">${SK.map(g=>`<section class="skup"><h2>${esc(g)}</h2><ul>${D.typy.filter(t=>t.skup===g).map(typRadek).join('')}</ul></section>`).join('')}</div>
+  <footer class="pata">${D.ukazka?'<p>Úlohy v ukázce jsou vymyšlené.</p>':`<p>Zadání a klíče jsou z testů CERMAT. Vysvětlení napsala umělá inteligence, od roku 2019 podle oficiálních komentářů; když vám některé nesedí, platí klíč.</p><p>Jen pro osobní přípravu, testy se nesmějí dál šířit.</p>`}</footer></div>`;
+  obyc();
+}
+
+/* procvičování */
+function zacni(key,ids){
+  let i=ids.findIndex(id=>!S.p[id]);if(i<0)i=ids.findIndex(id=>!S.p[id].o);
+  S.sess={key,ids,i:Math.max(0,i),od:{},konec:false};uloz()}
+const nadpisy={mix:'Náhodná směs',chyby:'Opakování chyb'};
+function dril(key,novy){
+  const pl=S.sess?.key===key&&S.sess.ids.every(id=>Q[id]);
+  if(!pl||novy||(S.sess.konec&&!S.sess.videt)){
+    let ids;
+    if(key==='mix'){const v=mix(Object.keys(Q));ids=[...v.filter(id=>!S.p[id]),...v.filter(id=>S.p[id]&&!S.p[id].o),...v.filter(id=>S.p[id]?.o)].slice(0,20)}
+    else if(key==='chyby')ids=chyby().slice(0,40);
+    else ids=TY[key.slice(4)]?.ids;
+    if(!ids?.length)return location.replace('#prehled');
+    zacni(key,ids);if(key==='mix'||key==='chyby')S.sess.i=0;
+  }
+  kresliDril();
+}
+function kresliDril(skok=true){
+  const s=S.sess,naz=s.key.startsWith('typ-')?TY[s.key.slice(4)].nazev:nadpisy[s.key];
+  if(s.konec){
+    const h=s.ids.filter(id=>s.od[id]?.hot),o=h.filter(id=>s.od[id].ok).length,z=h.filter(id=>!s.od[id].ok);
+    app.innerHTML=lista('prehled',esc(naz))+`<div class="str uzke"><section><p class="skore num">${o}<small> z ${h.length} správně</small></p><p class="velke">${h.length?z.length?`${ul(z.length)} ${z.length>1&&z.length<5?'zůstávají':'zůstává'} v opakování chyb.`:'':'Zatím jste neodpověděli na žádnou úlohu.'}</p><div class="akce">${z.length?'<button class="btn hl" data-a="znovuzle">Zopakovat chybné</button>':''}<button class="btn${z.length?'':' hl'}" data-a="znovu">${s.key==='mix'?'Dalších 20 úloh':'Projít znovu od začátku'}</button><a class="btn" href="#prehled">Vybrat jiný typ</a></div></section></div>`;
+    return obyc()}
+  const id=s.ids[s.i],q=Q[id],x=s.od[id]||{},hot=!!x.hot,r=hot?hodnot(q,x.a):null,posl=s.i===s.ids.length-1;
+  const st=id=>stavP(s.od[id]?.hot?(s.od[id].ok?1:0):s.key.startsWith('typ-')?S.p[id]?.o:null);
+  const n=jeOprava(q)?(x.a?.[0]||[]).length:0;
+  obrazovka({q,a:x.a,hot,r,uzn:x.uzn,kam:'prehled',nadpis:esc(naz),ids:s.ids,i:s.i,st,skok,konec:hot||q.forma!=='vyber'?'':`<button class="btn dalsi" data-a="dal">${posl?'Dokončit':'Přeskočit'}</button>`,tlac:hot?
+    `${q.forma==='otevrena'&&!jeOprava(q)&&!r.ok&&!x.uzn&&vyplneno(q,x.a)?'<button class="btn" data-a="uznat">Uznat mou odpověď</button>':''}<button class="btn hl" data-a="dal">${posl?'Dokončit':'Další úloha'}</button>`:
+    q.forma==='vyber'?'':`<button class="btn" data-a="dal">${posl?'Dokončit':'Přeskočit'}</button><button class="btn hl" data-a="vyhod"${vyplneno(q,x.a)===1?'':' disabled'}>${jeOprava(q)?popisOprav(q,n):'Vyhodnotit'}</button>`});
+}
+const popisOprav=(q,n)=>`Vyhodnotit (${n} z ${q.odp.length})`;
+function vyhodnot(){
+  const s=S.sess,id=s.ids[s.i],x=s.od[id]||={},r=hodnot(Q[id],x.a);
+  x.hot=true;x.ok=r.ok;zapis(id,r.ok);kresliDril(false);
+  $('[data-a=dal]').focus({preventScroll:true});poVyhodnoceni(Q[id])}
+
+/* celý test */
+const LIMIT=85*60;
+function testy(){
+  app.innerHTML=lista('prehled','Celý test')+`<div class="str uzke"><section><p class="velke">32 úloh, 50 bodů, 85 minut. Uspějete od 22 bodů.</p><p class="tl">I starší ročníky se bodují podle dnešních pravidel.</p></section>
+  ${S.test?`<div class="hlas"><p>Rozdělaný test: ${esc(T[S.test.t].nazev)}, zbývá ${cas(LIMIT-S.test.s)}.</p><div class="akce"><a class="btn hl" href="#test-${S.test.t}">Pokračovat</a></div></div>`:''}
+  <div class="roky">${[...new Set(D.testy.map(t=>t.id.slice(0,4)))].map(r=>`<section class="rok"><h2>${r}</h2><div class="t">${D.testy.filter(t=>t.id.startsWith(r)).sort((a,b)=>'pjmi'.indexOf(a.id[4])-'pjmi'.indexOf(b.id[4])).map(t=>`<a href="#test-${t.id}">${{i:'Ilustrační',j:'Jaro',p:'Podzim',m:'Mimořádný'}[t.id[4]]}${S.ex[t.id]?`<span class="num">${S.ex[t.id].b} b.</span>`:''}</a>`).join('')}</div></section>`).join('')}</div></div>`;obyc()}
+const cas=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+let nahled=null;                             // odevzdaný test k prohlížení
+function test(t){
+  if(!T[t])return location.replace('#testy');
+  if(nahled?.t===t)return kresliNahled();
+  if(S.test?.t===t)return kresliTest();
+  const e=S.ex[t];
+  app.innerHTML=lista('testy',esc(T[t].nazev))+`<div class="str uzke"><section><p class="velke">Čas běží, jen když máte test otevřený. Správné odpovědi uvidíte po odevzdání.</p>${e?`<p class="tl" style="margin-top:8px">Váš nejlepší výsledek je ${e.b} z 50 bodů.</p>`:''}${S.test?`<p style="margin-top:8px">Rozdělaný test (${esc(T[S.test.t].nazev)}) se tím zahodí.</p>`:''}<div class="akce" style="margin-top:20px"><button class="btn hl" data-a="start" data-v="${t}">Začít test</button></div></section></div>`;obyc()}
+function kresliTest(skok=true){
+  const s=S.test,ids=T[s.t].ids,q=Q[ids[s.i]],posl=s.i===ids.length-1;
+  const chybi=ids.filter(id=>vyplneno(Q[id],s.od[id])<1).length;
+  obrazovka({q,a:s.od[q.id],kam:'testy',nadpis:esc(T[s.t].nazev),ids,i:s.i,st:id=>vyplneno(Q[id],s.od[id])===1?['ma','vyplněno']:['',''],skok,cas:`<span class="cas" id="cas" role="timer">${cas(LIMIT-s.s)}</span>`,
+    pred:s.ptam?`<div class="hlas" id="ptam" style="margin-bottom:20px"><p>${chybi?`Nemáte vyplněno: ${ul(chybi)}.`:'Máte vyplněno všechno.'} Po odevzdání už odpovědi nezměníte.</p><div class="akce"><button class="btn hl" data-a="odevzdat">Odevzdat</button><button class="btn" data-a="neodevzdat">Zpět k testu</button></div></div>`:'',
+    tlac:`<button class="btn" data-a="zpetq"${s.i?'':' disabled'}>Předchozí</button>${posl?'<button class="btn hl" data-a="ptam">Odevzdat</button>':'<button class="btn hl" data-a="dalq">Další</button>'}`});
+  if(s.ptam)$('#ptam').scrollIntoView({block:'nearest'})}
+function odevzdej(vyprselo){
+  const s=S.test,ids=T[s.t].ids;let b=0;const r={};
+  ids.forEach(id=>{const h=hodnot(Q[id],s.od[id]);r[id]=h;b+=h.b;if(vyplneno(Q[id],s.od[id]))zapis(id,h.ok)});
+  nahled={t:s.t,od:s.od,r,b,s:s.s,i:-1,vyprselo};S.test=null;
+  if(!S.ex[s.t]||S.ex[s.t].b<b){S.ex[s.t]={b,t:Date.now()};posli('test-'+s.t,S.ex[s.t])}
+  uloz();if(location.hash!=='#test-'+s.t)location.hash='#test-'+s.t;else kresliNahled()}
+function kresliNahled(skok=true){
+  const n=nahled,ids=T[n.t].ids,st=id=>n.r[id].ok?['ok','správně']:['zle','špatně'];
+  if(n.i<0){
+    const zt={};ids.forEach(id=>{const q=Q[id],m=q.body-n.r[id].b;if(m)zt[q.typ]=(zt[q.typ]||0)+m});
+    app.innerHTML=lista('testy',esc(T[n.t].nazev))+`<div class="str uzke"><section><p class="skore num ${n.b>=22?'ok':'zle'}">${n.b}<small> z 50 bodů</small></p><p class="velke">${n.vyprselo?'Čas vypršel. ':''}${n.b>=22?'Na úspěch to stačí.':'K úspěchu chybí '+bodu(22-n.b)+'.'} Čas ${cas(n.s)}.</p><div class="akce"><a class="btn hl" href="#testy">Vybrat jiný test</a><button class="btn" data-a="start" data-v="${n.t}">Zkusit znovu</button></div></section>
+    <section><h2>Projít úlohy</h2>${mrizHtml(ids,-1,st)}</section>
+    ${Object.keys(zt).length?`<section><h2>Kde jste ztratili body</h2><ul>${Object.entries(zt).sort((a,b)=>b[1]-a[1]).map(([t,m])=>`<li><a class="typ" href="#typ-${t}"><span>${esc(TY[t].nazev)}</span><span class="num">−${m}</span></a></li>`).join('')}</ul></section>`:''}</div>`;return obyc()}
+  const q=Q[ids[n.i]];
+  obrazovka({q,a:n.od[q.id],hot:true,r:n.r[q.id],kam:'testy',nadpis:esc(T[n.t].nazev),ids,i:n.i,st,skok,
+    tlac:`<button class="btn" data-a="souhrn">Výsledek</button>${n.i<31?'<button class="btn hl" data-a="daln">Další</button>':''}`});
+  poVyhodnoceni(q)}
+setInterval(()=>{const s=S.test;if(!s||location.hash!=='#test-'+s.t)return;
+  s.s++;const e=$('#cas');if(e)e.textContent=cas(LIMIT-s.s);
+  if(s.s%5===0)uloz();if(s.s>=LIMIT)odevzdej(true)},1000);
+
+/* ovládání */
+const rezim=()=>{const h=location.hash.slice(1);if(h.startsWith('test-')&&S.test&&h==='test-'+S.test.t)return'test';if(h.startsWith('test-')&&nahled)return'nahled';if(/^(typ-|mix$|chyby$)/.test(h))return'dril';return''};
+const kontext=()=>{const r=rezim();if(r==='test'){const id=T[S.test.t].ids[S.test.i];return{q:Q[id],get:()=>S.test.od[id],set:v=>{S.test.od[id]=v},kr:()=>kresliTest(false)}}
+  if(r==='dril'&&!S.sess.konec){const id=S.sess.ids[S.sess.i],x=S.sess.od[id]||={};return{q:Q[id],hot:x.hot,get:()=>x.a,set:v=>{x.a=v},kr:()=>kresliDril(false)}}};
+function odpovez(b){
+  const c=kontext();if(!c||c.hot)return;const v=b.dataset.v,p=b.dataset.p;let a=c.get();
+  if(b.dataset.a==='v'){a=a===v&&rezim()==='test'?null:v;c.set(a);if(rezim()==='dril'){vyhodnot();return uloz()}}
+  if(b.dataset.a==='s'){a=[...(a||[])];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);c.set(a);uloz();return posun(()=>c.kr(),v)}
+  if(b.dataset.a==='p'){a={...(a||{})};if(a[p]===v)delete a[p];else{
+      if(c.q.forma==='prirad')for(const k in a)if(a[k]===v)delete a[k];
+      a[p]=v}
+    c.set(a);const dalsi=c.q.pod.slice(c.q.pod.findIndex(x=>x.id===p)+1).concat(c.q.pod).find(x=>!a[x.id]);
+    if(c.q.forma==='prirad'&&a[p])otevr=dalsi?.id||'';
+    uloz();c.kr();
+    if(c.q.forma==='an')$(`[data-a=p][data-p="${p}"][data-v="${v}"]`)?.focus({preventScroll:true});
+    if(a[p]&&dalsi)videt($(`[data-pod="${dalsi.id}"]`),c.q.forma==='prirad'?'start':'nearest');
+    else if(!dalsi)$('[data-a=vyhod]')?.focus({preventScroll:true});
+    return}
+  uloz();c.kr();$(`[data-a="${b.dataset.a}"][data-v="${v}"]`)?.focus({preventScroll:true})}
+/* řazení: část plynule přejede na nové místo */
+function posun(kr,v){
+  const kde=()=>Object.fromEntries([...$$('.moz')].map(e=>[e.dataset.v,e.getBoundingClientRect().top])),pred=kde();kr();
+  const po=kde();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$$('.moz').forEach(e=>{const d=pred[e.dataset.v]-po[e.dataset.v];if(d)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  $(`.moz[data-v="${v}"]`)?.focus({preventScroll:true})}
+/* oprava slova přímo v textu */
+let pise=null;
+function pis(el){
+  const c=kontext();if(!c||c.hot)return;const n=+el.dataset.n,s=slovaTextu[n],i=document.createElement('input');
+  i.value=c.get()?.w?.[n]||s;i.size=Math.max(4,i.value.length+1);
+  for(const[k,v]of Object.entries({autocomplete:'off',autocapitalize:'off',autocorrect:'off',spellcheck:'false',enterkeyhint:'done','aria-label':'Oprava slova '+s}))i.setAttribute(k,v);
+  i.oninput=()=>{i.size=Math.max(4,i.value.length+1);const w={...(c.get()?.w||{})},v=i.value.trim();if(!v||v===s)delete w[n];else w[n]=v;pocetOprav(c.q,Object.keys(w).length)};
+  i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();dopis()}if(e.key==='Escape'){i.value=c.get()?.w?.[n]||s;dopis()}};
+  i.onblur=()=>dopis();
+  pise={i,n,s,c};el.replaceWith(i);i.focus({preventScroll:true});
+  if(matchMedia('(pointer:coarse)').matches){const o=$('#vtext');o.classList.add('pise');const d=i.getBoundingClientRect().top-innerHeight*.32;if(d>0)o.scrollTop+=d}   // nad klávesnici telefonu
+  i.setSelectionRange(i.value.length,i.value.length)}
+function dopis(){
+  if(!pise)return;const{i,n,s,c}=pise;pise=null;
+  const v=i.value.trim(),a=c.get()||{},w={...(a.w||{})};
+  if(!v||v===s)delete w[n];else w[n]=v;
+  const nova={w,0:Object.entries(w).map(([k,x])=>oprav(c.q,slovaTextu[k],x))};c.set(nova);uloz();
+  const t=document.createElement('template');t.innerHTML=slovoOpravy(c.q,nova,false,s,n);if(i.isConnected)i.replaceWith(t.content);
+  $('#vtext')?.classList.remove('pise');pocetOprav(c.q,nova[0].length)}
+const pocetOprav=(q,n)=>{const b=$('[data-a=vyhod]');if(b){b.disabled=!n;b.textContent=popisOprav(q,n)}};
+/* slovo z textu do políčka */
+function tuk(el){
+  const c=kontext();if(!c||c.hot)return;const n=+el.dataset.n,s=slovaTextu[n],q=c.q,a={...(c.get()||{})};a.t=[...(a.t||[])];
+  const slozit=(i,j)=>{const z=a.t.filter(x=>x[0]===i&&x[1]===j).map(x=>slovaTextu[x[2]]);const r=[...(a[i]||[])];r[j]=z.join(' ');a[i]=Array.from(r,x=>x||'')};
+  const uz=a.t.findIndex(x=>x[2]===n);
+  if(uz>=0){const[i,j]=a.t[uz];a.t.splice(uz,1);slozit(i,j);akt=i+','+j}
+  else{
+    const mista=casti(q).flatMap((x,i)=>Array.from({length:poli(q,x)},(_,j)=>[i,j]));
+    let[i,j]=(akt||mista[0].join()).split(',').map(Number);
+    const vic=casti(q)[i].odp.flat().some(o=>/\s/.test(o)),prazdne=mista.find(([i,j])=>!a[i]?.[j]);
+    if(a[i]?.[j]&&!vic&&prazdne)[i,j]=prazdne;
+    if(!vic)a.t=a.t.filter(x=>x[0]!==i||x[1]!==j);
+    a.t.push([i,j,n]);slozit(i,j);
+    const dal=mista.find(([i,j])=>!a[i]?.[j]);akt=(!vic&&dal?dal:[i,j]).join()}
+  c.set(a);uloz();c.kr();videt($('.vst input.akt'))}
+const AKCE={
+  mapa(){$('#mapa').showModal()},zavri(){$('#mapa').close()},
+  v:odpovez,s:odpovez,p:odpovez,vyhod:vyhodnot,slovo:pis,tuk,
+  otevri(b){otevr=b.dataset.v;kontext()?.kr();videt($(`[data-pod="${otevr}"]`),'start')},
+  delic(b){const t=$('.telo'),m=t.dataset.m==='text'?'':t.dataset.m==='ruka'?'':'text';t.dataset.m=m;t.style.cssText='';b.setAttribute('aria-expanded',m==='text');$('span',b).textContent=m==='text'?'Zpět k otázce':'Zvětšit text'},
+  dal(){const s=S.sess;if(s.i<s.ids.length-1)s.i++;else{s.konec=true;s.videt=true}uloz();kresliDril();s.videt=false},
+  jdi(b){const i=+b.dataset.v,r=rezim();if(r==='dril'){S.sess.i=i;S.sess.konec=false;kresliDril()}else if(r==='test'){S.test.i=i;S.test.ptam=false;kresliTest()}else{nahled.i=i;kresliNahled()}uloz()},
+  uznat(){const s=S.sess,id=s.ids[s.i],x=s.od[id];x.ok=x.uzn=true;zapis(id,true);kresliDril(false);$('[data-a=dal]').focus({preventScroll:true})},
+  znovu(){const s=S.sess;if(s.key==='mix')return dril('mix',true);if(s.key==='chyby')return dril('chyby',true);zacni(s.key,s.ids);S.sess.i=0;kresliDril()},
+  znovuzle(){const s=S.sess;zacni(s.key,s.ids.filter(id=>s.od[id]?.hot&&!s.od[id].ok));S.sess.i=0;kresliDril()},
+  start(b){nahled=null;S.test={t:b.dataset.v,i:0,od:{},s:0};uloz();kresliTest()},
+  dalq(){S.test.i++;uloz();kresliTest()},zpetq(){S.test.i--;uloz();kresliTest()},
+  ptam(){S.test.ptam=true;kresliTest(false)},neodevzdat(){S.test.ptam=false;kresliTest(false)},odevzdat(){odevzdej()},
+  souhrn(){nahled.i=-1;kresliNahled()},daln(){nahled.i++;kresliNahled()},zpetn(){nahled.i--;kresliNahled()}};
+// během psaní opravy nesmí klepnutí jinam překreslit text dřív, než klepnutí dojde na místo
+document.addEventListener('mousedown',e=>{if(pise&&e.target!==pise.i)e.preventDefault()});
+let tazeno=false;
+document.addEventListener('click',e=>{
+  if(e.target.id==='mapa')return e.target.close();
+  if(pise&&e.target!==pise.i)dopis();
+  const b=e.target.closest('[data-a]');
+  if(b?.dataset.a==='delic'&&tazeno)return tazeno=false;
+  if(b&&!b.disabled)return AKCE[b.dataset.a](b);
+  if($('.telo')?.dataset.m==='text'&&e.target.closest('.ukol'))AKCE.delic($('.delic'))},true);
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest?.('.delic');tazeno=false;if(!b)return;const t=$('.telo'),r=t.getBoundingClientRect(),y0=e.clientY,h0=$('#vtext').offsetHeight;
+  b.setPointerCapture(e.pointerId);
+  const m=ev=>{const d=ev.clientY-y0;if(!tazeno&&Math.abs(d)<6)return;tazeno=true;t.dataset.m='ruka';$('span',b).textContent='Zpět k otázce';t.style.setProperty('--dil',Math.min(r.height-150,Math.max(70,h0+d))+'px')};
+  const k=()=>{b.removeEventListener('pointermove',m);setTimeout(()=>tazeno=false,60)};
+  b.addEventListener('pointermove',m);b.addEventListener('pointerup',k,{once:true});b.addEventListener('pointercancel',k,{once:true})});
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset?.i!=null&&!t.readOnly){akt=t.dataset.i+','+t.dataset.j;$$('.vst input.akt').forEach(x=>x.classList.remove('akt'))}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;const c=kontext();if(!c||c.hot)return;
+  const a={...(c.get()||{})},i=+t.dataset.i,j=+t.dataset.j,r=[...(a[i]||[])];r[j]=t.value;a[i]=Array.from(r,x=>x||'');
+  if(a.t){a.t=a.t.filter(x=>x[0]!==i||x[1]!==j);const v=new Set(a.t.map(x=>x[2]));$$('.w').forEach(w=>w.classList.toggle('x',v.has(+w.dataset.n)))}
+  c.set(a);uloz();const v=$('[data-a=vyhod]');if(v)v.disabled=vyplneno(c.q,a)!==1});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||$('dialog[open]'))return;const t=e.target;
+  if(t.dataset?.a==='slovo'){const w=[...$$('.w')],i=w.indexOf(t);
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();return pis(t)}
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();return w[i+(e.key==='ArrowRight'?1:-1)]?.focus()}}
+  if(t.tagName==='INPUT'){if(e.key==='Enter'){const p=[...$$('.vst input')],n=p[p.indexOf(t)+1];if(t.readOnly)$('[data-a=dal]')?.click();else if(n)n.focus();else $('[data-a=vyhod]:not(:disabled)')?.click();e.preventDefault()}return}
+  const c=kontext();
+  if(c&&!c.hot){
+    if(/^[a-f]$/i.test(e.key)&&c.q.forma!=='an'){const b=$(`.moz[data-v=${e.key.toUpperCase()}]`);if(b){e.preventDefault();return b.click()}}
+    if(/^[an]$/i.test(e.key)&&c.q.forma==='an'){const x=c.q.pod.find(x=>!c.get()?.[x.id]);if(x){e.preventDefault();return $(`[data-p="${x.id}"][data-v=${e.key.toUpperCase()}]`).click()}}}
+  if(e.key==='ArrowRight')($('[data-a=dal]')||$('[data-a=dalq]')||$('[data-a=daln]'))?.click();
+  if(e.key==='ArrowLeft'){const r=rezim();if(r==='dril'&&S.sess.i&&!S.sess.konec){S.sess.i--;uloz();kresliDril()}else if(r==='nahled'&&nahled.i>0)AKCE.zpetn();else $('[data-a=zpetq]:not(:disabled)')?.click()}});
+// klávesnice telefonu zmenší obrazovku úlohy, takže text zůstane vidět i při psaní
+if(window.visualViewport){const u=()=>document.documentElement.style.setProperty('--vh',visualViewport.height+'px');visualViewport.addEventListener('resize',u)}
+let SK=[];
+function kresli(){
+  const h=location.hash.slice(1);pise=null;
+  if(h.startsWith('typ-')&&TY[h.slice(4)]||h==='mix'||h==='chyby')dril(h);
+  else if(h==='testy')testy();else if(h.startsWith('test-'))test(h.slice(5));
+  else prehled()}
+addEventListener('hashchange',kresli);
+(async()=>{
+  try{const v=$('#data').textContent.trim();D=v?JSON.parse(v):await(await fetch('data.json')).json()}
+  catch{app.innerHTML='<div class="str"><p>Úlohy se nepodařilo načíst. Zkontrolujte připojení a otevřete stránku znovu.</p></div>';return}
+  D.typy.forEach(t=>TY[t.id]={...t,ids:[]});
+  
+  D.testy.forEach(t=>{T[t.id]={...t,ids:t.ulohy.map(q=>{q.t=t.id;q.id=t.id+'-'+q.c;Q[q.id]=q;TY[q.typ].ids.push(q.id);return q.id})}});
+  D.typy=D.typy.filter(t=>TY[t.id].ids.length);SK=[...new Set(D.typy.map(t=>t.skup))];
+  if(S.test&&!T[S.test.t])S.test=null;
+  const start=o=>{nacti(o);kresli();sync()};
+  const hot=window.claude?.hot;if(hot?.ready){hot.snapshot?.(()=>S);hot.ready(start)}else start();
+})();
+</script>
+</body>
+</html>

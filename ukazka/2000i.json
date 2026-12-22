@@ -1,0 +1,175 @@
+{
+ "test": "2000i",
+ "nazev": "Ukázka",
+ "texty": [
+  {
+   "id": "t1",
+   "html": "Městská knihovna v Horní Lhotě otevřela v březnu dílnu, kde si lidé mohou sami opravit rozbité věci. Nářadí půjčuje zdarma a u pultu <b>radí</b> dva dobrovolníci. Zájem prý překvapil i ředitelku: první sobotu přišlo šedesát lidí, většinou s lampami a s koly.\nDílna má otevřeno každou sobotu dopoledne. <u>Ta</u> v prosinci nahradí i zrušený vánoční jarmark."
+  },
+  {
+   "id": "t2",
+   "html": "Na zahradě za školou rostly tři staré jabloně. Děti si pod nimi hrály a učitelé tam vodily návštěvy. Letos na podzim je ale silný vítr polámal. Žáci se rozhodli, že zasadí nové stromy, a vybrali si odrůdu, která snese i mrás. Ředitelka jim slíbila, že s kopáním pomohou rodiče. Od té doby zahrada zase ožila a všichni sní o vlastním jablečném moštu. Vysazené stromky zalívají žáci po vyučování a střídají se přy tom podle rozpisu. Jen kozy ze souseství musí hlídat plot."
+  }
+ ],
+ "ulohy": [
+  {
+   "c": 1,
+   "typ": "vyplyva-ano-ne",
+   "body": 2,
+   "texty": [
+    "t1"
+   ],
+   "forma": "an",
+   "zadani": "Dá se z textu s jistotou říct, že tvrzení platí?",
+   "pozn": "",
+   "pod": [
+    {
+     "id": "1.1",
+     "text": "Za půjčení nářadí se v dílně neplatí.",
+     "odp": "A",
+     "vysv": "Knihovna podle textu nářadí „půjčuje zdarma“."
+    },
+    {
+     "id": "1.2",
+     "text": "Většina návštěvníků první soboty přinesla jízdní kolo.",
+     "odp": "N",
+     "vysv": "Text mluví o lampách a kolech dohromady, podíl kol neuvádí."
+    },
+    {
+     "id": "1.3",
+     "text": "Dílna je otevřená jeden den v týdnu.",
+     "odp": "A",
+     "vysv": "Otevřeno je „každou sobotu dopoledne“."
+    },
+    {
+     "id": "1.4",
+     "text": "Ředitelka čekala menší zájem.",
+     "odp": "A",
+     "vysv": "Zájem ji podle textu „překvapil“ a hned poté se uvádí vysoká návštěvnost."
+    }
+   ]
+  },
+  {
+   "c": 2,
+   "typ": "odkazovani",
+   "body": 1,
+   "texty": [
+    "t1"
+   ],
+   "forma": "vyber",
+   "zadani": "Které slovo zastupuje podtržené zájmeno <u>ta</u>?",
+   "pozn": "",
+   "moznosti": {
+    "A": "knihovna",
+    "B": "dílna",
+    "C": "sobota",
+    "D": "ředitelka"
+   },
+   "odp": "B",
+   "vysv": "Podmětem předchozí věty je <b>dílna</b> a právě dílna může nahradit jarmark (B). Sobota (C) je sice blíž, ale v předchozí větě jen určuje čas."
+  },
+  {
+   "c": 3,
+   "typ": "mluvnicke-kategorie",
+   "body": 1,
+   "texty": [
+    "t1"
+   ],
+   "forma": "otevrena",
+   "zadani": "Najděte v první větě přídavné jméno v 1. pádě.",
+   "pozn": "(Tvar neměňte.)",
+   "odp": [
+    [
+     "městská"
+    ]
+   ],
+   "presne": false,
+   "vysv": "Podmětem první věty je „městská knihovna“, tedy 1. pád. Tvary „Horní“ a „rozbité“ patří ke jménům v jiném pádě."
+  },
+  {
+   "c": 4,
+   "typ": "pravopis-oprav-text",
+   "body": 4,
+   "texty": [
+    "t2"
+   ],
+   "forma": "otevrena",
+   "zadani": "V textu jsou čtyři pravopisné chyby. Opravte je.",
+   "pozn": "",
+   "odp": [
+    [
+     "vodili"
+    ],
+    [
+     "mráz"
+    ],
+    [
+     "při"
+    ],
+    [
+     "sousedství"
+    ]
+   ],
+   "presne": true,
+   "vysv": "<b>vodily → vodili</b>: podmět „učitelé“ je mužský životný.\n<b>mrás → mráz</b>: ověříme tvarem „mrazu“.\n<b>přy → při</b>: předložka se píše s měkkým i.\n<b>souseství → sousedství</b>: odvozeno od slova „soused“."
+  },
+  {
+   "c": 5,
+   "typ": "razeni-textu",
+   "body": 2,
+   "texty": [],
+   "forma": "serad",
+   "zadani": "Srovnejte věty do příběhu.",
+   "pozn": "",
+   "moznosti": {
+    "A": "V ní ležel dopis, který nikdo nikdy neodeslal.",
+    "B": "Když Hana uklízela půdu, našla pod trámem plechovou krabici.",
+    "C": "Druhý den ho odnesla sousedovi, jehož jméno bylo na obálce.",
+    "D": "Přečetla ho dvakrát a pak dlouho seděla u okna."
+   },
+   "odp": [
+    "B",
+    "A",
+    "D",
+    "C"
+   ],
+   "vysv": "Text otevírá nález krabice (B). „V ní“ odkazuje ke krabici (A), „přečetla ho“ k dopisu (D) a „druhý den“ děj uzavírá (C)."
+  },
+  {
+   "c": 6,
+   "typ": "autori-dila",
+   "body": 3,
+   "texty": [],
+   "forma": "prirad",
+   "zadani": "Kdo tato díla napsal?",
+   "pozn": "(Každého autora použijte nejvýš jednou.)",
+   "moznosti": {
+    "A": "Karel Čapek",
+    "B": "Božena Němcová",
+    "C": "Karel Hynek Mácha",
+    "D": "Jan Neruda",
+    "E": "Jaroslav Hašek"
+   },
+   "pod": [
+    {
+     "id": "6.1",
+     "text": "<i>Máj</i>",
+     "odp": "C",
+     "vysv": "Lyrickoepickou skladbu Máj vydal Karel Hynek Mácha roku 1836."
+    },
+    {
+     "id": "6.2",
+     "text": "<i>R.U.R.</i>",
+     "odp": "A",
+     "vysv": "Drama R.U.R. napsal Karel Čapek, poprvé v něm zaznělo slovo robot."
+    },
+    {
+     "id": "6.3",
+     "text": "<i>Povídky malostranské</i>",
+     "odp": "D",
+     "vysv": "Povídky malostranské jsou soubor próz Jana Nerudy."
+    }
+   ]
+  }
+ ]
+}
