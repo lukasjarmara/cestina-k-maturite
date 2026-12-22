@@ -111,7 +111,13 @@
     ]
    ],
    "presne": true,
-   "vysv": "<b>vodily → vodili</b>: podmět „učitelé“ je mužský životný.\n<b>mrás → mráz</b>: ověříme tvarem „mrazu“.\n<b>přy → při</b>: předložka se píše s měkkým i.\n<b>souseství → sousedství</b>: odvozeno od slova „soused“."
+   "vysv": "<b>vodily → vodili</b>: podmět „učitelé“ je mužský životný.\n<b>mrás → mráz</b>: ověříme tvarem „mrazu“.\n<b>přy → při</b>: předložka se píše s měkkým i.\n<b>souseství → sousedství</b>: odvozeno od slova „soused“.",
+   "spatne": [
+    "vodily",
+    "mrás",
+    "přy",
+    "souseství"
+   ]
   },
   {
    "c": 5,

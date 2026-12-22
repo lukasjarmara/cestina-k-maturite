@@ -7,7 +7,7 @@ Procvičujte jednotlivé typy úloh, vraťte se k chybám nebo si zkuste celý d
 ## Jak přidat test
 
 1. Na [webu CERMATu](https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk) vyberte zadání a klíč ze stejného termínu. Máte-li komentované řešení, přidejte ho také.
-2. V aplikaci zkopírujte prompt a pošlete ho s PDF do chatu (Gemini, Claude nebo ChatGPT).
+2. V aplikaci zkopírujte prompt a pošlete ho s PDF do chatu [Claude](https://claude.ai/new). Vyzkoušený je se Sonnetem 5.6. Gemini Helium přepis textů z testu odmítlo kvůli autorským právům, jiné chaty vyzkoušené nejsou.
 3. Soubor JSON z chatu přetáhněte do aplikace nebo vložte odpověď jako text. Chybu můžete zkopírovat zpět do chatu k opravě.
 
 Části stejného testu se spojí. Chybějící čísla uvidíte v přehledu. Procvičovat můžete hned, celý test spustíte až se všemi 32 úlohami za 50 bodů. Odpovědi ověřte v klíči, chat se může splést.
@@ -49,7 +49,6 @@ Formát dat popisuje [docs/FORMAT.md](docs/FORMAT.md). Kdo chce, může podle n�
 `python3 tools/build.py --web` vytvoří veřejný `web/index.html` pouze s vymyšlenou ukázkou. Do [promptu pro chat](docs/CHAT.md) doplní [typy a pravidla](tools/typy.txt). GitHub Pages používají jen složku `web/` z větve `main`.
 
 Pro testy potřebujete i lokální sestavení v `dist/`. Pokud nemáte vlastní data, spusťte `python3 tools/build.py --ukazka`.
-
 
 ```sh
 npm install

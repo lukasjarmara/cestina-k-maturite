@@ -67,6 +67,13 @@ const { chromium } = require('playwright'), path = require('path');
     assert.match(await w.innerText('#chyba'),/úloha 1/);
     await sirka();
   }
+  // Všechny chyby najednou, aby je chat opravil jednou zprávou.
+  const vice=cast(0);
+  vice.ulohy=vice.ulohy.map(q=>q.c===2?{...q,odp:'Z'}:q.c===4?{...q,spatne:undefined}:q);
+  await w.setInputFiles('#soubory',soubor(vice));
+  await w.waitForSelector('#chyba button');
+  assert.match(await w.innerText('#chyba'),/úloha 2: odp[^]*úloha 4: spatne/);
+  await sirka();
   await w.fill('#json','{"id":"<svg onload=alert(1)>"}');
   await w.click('#vlozit');
   await w.waitForSelector('#chyba button');
@@ -87,7 +94,7 @@ const { chromium } = require('playwright'), path = require('path');
   await w.waitForSelector('#ukazka');
   await w.reload();
   await w.waitForSelector('#ukazka');
-  // Shoda obou převodů na vymyšlených úlohách, včetně odhadu spatne.
+  // Shoda obou převodů na vymyšlených úlohách.
   await w.click('#ukazka');
   await w.waitForSelector('.sprava');
   if(await p.evaluate(()=>D.ukazka)){

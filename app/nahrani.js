@@ -11,15 +11,6 @@ function rozbal(s){
     return a;
   });
 }
-function vzdalenost(a,b){
-  let p=Array.from({length:b.length+1},(_,i)=>i);
-  for(let i=1;i<=a.length;i++){
-    const r=[i];
-    for(let j=1;j<=b.length;j++)r.push(Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!==b[j-1])));
-    p=r;
-  }
-  return p[b.length];
-}
 const retezec=s=>typeof s==='string'&&s.trim().length>0;
 const objekt=o=>o&&typeof o==='object'&&!Array.isArray(o);
 function priprav(d,stary){
@@ -63,8 +54,8 @@ function priprav(d,stary){
     mapa.set(q.c,structuredClone(q));
     for(const i of q.texty)texty[i]??=stary.texty[i];
   }
-  const ulohy=[...mapa.values()].sort((a,b)=>a.c-b.c),pouzite=new Set();
-  for(const q of ulohy){
+  const ulohy=[...mapa.values()].sort((a,b)=>a.c-b.c),pouzite=new Set(),chyby=[];
+  for(const q of ulohy)try{
     kde=id+', úloha '+q.c;
     for(const [k,v] of Object.entries(q))if((v===''||v===null||Array.isArray(v)&&!v.length)&&!['texty','pozn','zadani','odp'].includes(k))delete q[k];
     delete q.tuk;
@@ -117,21 +108,14 @@ function priprav(d,stary){
     const slova=s=>s.match(SLOVO)||[];
     const w=slova(q.texty.map(i=>holy(texty[i].html)).join('\n'));
     if(oprava){
-      if(!q.spatne)q.spatne=odp.map(([v])=>{
-        let min=Infinity,slovo;
-        for(const z of w)if(z!==v){
-          const n=vzdalenost(v.trim().split(/\s/)[0],z);
-          if(n<min){min=n;slovo=z}
-        }
-        return slovo;
-      });
-      over(Array.isArray(q.spatne)&&new Set(q.spatne).size===odp.length&&q.spatne.length===odp.length,'spatne musí obsahovat jedno chybné slovo pro každou odpověď');
+      over(Array.isArray(q.spatne)&&new Set(q.spatne).size===odp.length&&q.spatne.length===odp.length,'spatne musí obsahovat jedno chybné slovo z textu pro každou odpověď');
       for(const z of q.spatne)over(w.filter(x=>x===z).length===1,'slovo „'+z+'“ ze spatne musí být v textu právě jednou');
     }else{
       const m=new Set(w.map(z=>z.toLowerCase()));
       if(casti(q).every(x=>x.odp.every(v=>v.some(o=>slova(o).length&&slova(o).every(z=>m.has(z.toLowerCase()))))))q.tuk=1;
     }
-  }
+  }catch(e){chyby.push(e.message)}
+  if(chyby.length)throw Error(chyby.join('\n'));
   kde=id;
   const body=ulohy.reduce((s,q)=>s+q.body,0);
   over(body+32-ulohy.length<=50&&(ulohy.length<32||body===50),'celý test musí mít 32 úloh za 50 bodů, nyní má '+ul(ulohy.length)+' za '+bodu(body));
@@ -181,7 +165,7 @@ function sprava(){
   app.innerHTML=(ma?lista('prehled','Přidat test'):'')+`<div class="str uzke import">
     ${ma?'':'<div class="uvod"><h1>Čeština k&nbsp;maturitě</h1></div>'}
     <ol><li>Na <a href="https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk" target="_blank" rel="noopener">webu CERMATu</a> vyberte zadání a klíč ze stejného termínu.</li>
-    <li>Obě PDF přiložte v chatu (Gemini, Claude nebo ChatGPT) a pošlete s tímto promptem.
+    <li>Obě PDF přiložte v chatu <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> a pošlete s tímto promptem.
     <button class="btn hl" id="prompt">Zkopírovat prompt</button></li>
     <li>Odpověď z chatu nahrajte jako soubor nebo vložte jako text.
     <input type="file" id="soubory" multiple accept=".json,.txt" hidden>

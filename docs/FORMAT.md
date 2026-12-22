@@ -68,7 +68,7 @@ Web přijímá i původní klíč `test` místo `id`, pole testů a sestavený `
 |---|---|
 | `presne` | `true`: záleží na diakritice a velikosti písmen. `false`: nezáleží. |
 | `staci` | Kolik položek z `odp` stačí uvést. |
-| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. Vyplňte vždy. Při chybějícím seznamu je aplikace i `build.py` odhadnou podle podobnosti a mohou se splést. Každé musí být v textu právě jednou. |
+| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. Vyplňte vždy. Web test bez nich odmítne, `build.py` je odhadne podle podobnosti a může se splést. Každé musí být v textu právě jednou. |
 | `kde` | Jen u typu `pravopis-oprav-text`: část textu, kde se hledá, např. `"ve druhé části"`. |
 
 ### Obrázek místo textu podúlohy
