@@ -55,7 +55,6 @@ Klíče v úloze přepisují draft. `moznosti` a `pod` se slučují po položká
 6. `texty` u úlohy: seznam id textů, které jsou k ní potřeba. Pokud je výchozí text jen u jedné skupiny úloh, nech to tak. Zadání zmiňující „výchozí text“ musí nějaký mít.
 
 ## Známé výjimky
-- `2015i`, úloha 17: převod vynechá možnosti k řazení, doplň je z testu i s klíčem.
 - `2024p`, podúloha 31.3: text je obrazec, patří tam `obr`.
 - `2024j`: druhá část klíče je v `2024j_klic2`.
 

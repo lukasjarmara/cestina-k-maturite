@@ -27,7 +27,9 @@ Jeden soubor JSON obsahuje jeden test nebo jeho část. Příklad se všemi form
 }
 ```
 
-Web přijímá i původní klíč `test` místo `id`, pole testů a sestavený `dist/data.json`. Název `nazev` je nepovinný. Části se stejným `id` se spojují podle čísla úlohy. Novější úloha nahradí starší. Každá část má obsahovat všechny své výchozí texty se stejnými identifikátory. Úplný test má úlohy 1–32 za 50 bodů.
+Web přijímá také doplnění k převedeným PDF, jeho tvar je v [promptu pro chat](CHAT.md). Tady je popsaný celý test.
+
+Přijímá i původní klíč `test` místo `id`, pole testů a sestavený `dist/data.json`. Název `nazev` je nepovinný. Části se stejným `id` se spojují podle čísla úlohy. Novější úloha nahradí starší. Každá část má obsahovat všechny své výchozí texty se stejnými identifikátory. Úplný test má úlohy 1–32 za 50 bodů.
 
 ## Text
 

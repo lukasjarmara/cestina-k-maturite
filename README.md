@@ -6,9 +6,9 @@ Procvičujte jednotlivé typy úloh, vraťte se k chybám nebo si zkuste celý d
 
 ## Jak přidat test
 
-1. Na [webu CERMATu](https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk) vyberte zadání a klíč ze stejného termínu. Máte-li komentované řešení, přidejte ho také.
-2. V aplikaci zkopírujte prompt a pošlete ho s PDF do chatu [Claude](https://claude.ai/new). Vyzkoušený je se Sonnetem 5.6. Gemini Helium přepis textů z testu odmítlo kvůli autorským právům, jiné chaty vyzkoušené nejsou.
-3. Soubor JSON z chatu přetáhněte do aplikace nebo vložte odpověď jako text. Chybu můžete zkopírovat zpět do chatu k opravě.
+1. Na [webu CERMATu](https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk) stáhněte zadání a klíč ze stejného termínu a obě PDF vyberte v aplikaci. Texty, zadání, možnosti a odpovědi uzavřených úloh z nich vytáhne přímo v prohlížeči, nikam je neposílá. Při prvním použití si stáhne asi 22 MB převodníku.
+2. Zkopírujte prompt a pošlete ho do chatu [Gemini](https://gemini.google.com/app) nebo [Claude](https://claude.ai/new). Test je součástí promptu, PDF nepřikládejte. Chat doplní jen typ úlohy, vysvětlení a odpovědi otevřených úloh, texty nepřepisuje. Prompt je vyzkoušený s modely Gemini Helium a Claude Sonnet 5.6 přes agenta, ne přímo v jejich webových chatech.
+3. Vložte odpověď z chatu. Když v ní něco chybí nebo nesedí, zkopírujte chybu zpět do chatu, stačí poslat opravené úlohy.
 
 Části stejného testu se spojí. Chybějící čísla uvidíte v přehledu. Procvičovat můžete hned, celý test spustíte až se všemi 32 úlohami za 50 bodů. Odpovědi ověřte v klíči, chat se může splést.
 
@@ -46,7 +46,7 @@ Formát dat popisuje [docs/FORMAT.md](docs/FORMAT.md). Kdo chce, může podle n�
 
 ## Sestavení a kontrola
 
-`python3 tools/build.py --web` vytvoří veřejný `web/index.html` pouze s vymyšlenou ukázkou. Do [promptu pro chat](docs/CHAT.md) doplní [typy a pravidla](tools/typy.txt). GitHub Pages používají jen složku `web/` z větve `main`.
+`python3 tools/build.py --web` vytvoří veřejný `web/index.html` pouze s vymyšlenou ukázkou. Do [promptu pro chat](docs/CHAT.md) doplní [typy a pravidla](tools/typy.txt), test k němu přidá až prohlížeč. PDF tam převádí stejné skripty jako u postupu s agentem (`tools/text.py`, `tools/draft.py`), spouští je [Pyodide](https://pyodide.org/) z jsDelivr. GitHub Pages používají jen složku `web/` z větve `main`.
 
 Pro testy potřebujete i lokální sestavení v `dist/`. Pokud nemáte vlastní data, spusťte `python3 tools/build.py --ukazka`.
 

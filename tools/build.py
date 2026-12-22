@@ -15,7 +15,7 @@ tag='<script type="application/json" id="data">'
 if '--web' in sys.argv:
     if sys.argv[1:]!=['--web']: sys.exit('Volbu --web použijte samostatně.')
     prompt=read('docs/CHAT.md').replace('{{TYPY}}',read('tools/typy.txt'))
-    web=dict(typy=typy,testy=[],prompt=prompt,priklad=json.loads(read('ukazka/2000i.json')))
+    web=dict(typy=typy,testy=[],prompt=prompt,priklad=json.loads(read('ukazka/2000i.json')),prevod={n:read('tools/'+n) for n in('text.py','draft.py','web.py')})
     js=json.dumps(web,ensure_ascii=False).replace('<','\\u003c')
     h=h.replace('/* nahrani */',read('app/nahrani.js')).replace(tag,tag+js)
     Path('web').mkdir(exist_ok=True)

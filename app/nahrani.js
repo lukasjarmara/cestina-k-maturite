@@ -13,6 +13,7 @@ function rozbal(s){
 }
 const retezec=s=>typeof s==='string'&&s.trim().length>0;
 const objekt=o=>o&&typeof o==='object'&&!Array.isArray(o);
+const nazevTestu=id=>({i:'Ilustrační test',j:'Jaro',p:'Podzim',m:'Mimořádný termín'}[id[4]]+' '+id.slice(0,4));
 function priprav(d,stary){
   const id=d?.id??d?.test;
   let kde='Test';
@@ -31,7 +32,7 @@ function priprav(d,stary){
   kde=id;
   over(Array.isArray(d.ulohy)&&d.ulohy.length,'chybí pole ulohy');
   over(Array.isArray(d.texty)||objekt(d.texty),'chybí texty');
-  const nazev=d.nazev||stary?.nazev||({i:'Ilustrační test',j:'Jaro',p:'Podzim',m:'Mimořádný termín'}[id[4]]+' '+id.slice(0,4));
+  const nazev=d.nazev||stary?.nazev||nazevTestu(id);
   over(retezec(nazev),'nazev musí být text');
   const texty=Object.create(null);
   for(const [k,x] of Object.entries(d.texty)){
@@ -123,6 +124,61 @@ function priprav(d,stary){
   return JSON.parse(JSON.stringify({id,nazev,texty,ulohy}).replace(/x{5}|•{5}/g,'*****'));
 }
 
+// Zadání a klíč se převádějí přímo v prohlížeči, chat pak doplní jen typy, vysvětlení a otevřené odpovědi.
+const PYODIDE='https://cdn.jsdelivr.net/pyodide/v0.29.0/full/';
+let python;
+async function nactiPython(){
+  const {loadPyodide}=await import(PYODIDE+'pyodide.mjs');
+  const py=await loadPyodide({indexURL:PYODIDE});
+  await py.loadPackage('pymupdf');
+  for(const [n,s] of Object.entries(D.prevod))py.FS.writeFile(n,s);
+  return py;
+}
+async function prevedPdf(soubory){
+  let py;
+  try{py=await (python??=nactiPython())}
+  catch{python=null;throw Error('Převod PDF se nepodařilo stáhnout. Zkontrolujte připojení a zkuste to znovu.')}
+  const vstup=py.toPy(await Promise.all(soubory.map(async s=>[s.name,new Uint8Array(await s.arrayBuffer())])));
+  try{return JSON.parse(py.runPython('import sys\nsys.path.insert(0,".")\nimport web\nweb.prevod')(vstup))}
+  catch(e){throw Error(/ValueError: (.+)\s*$/.exec(e.message)?.[1]||'PDF se nepodařilo převést. Vyberte zadání a klíč z webu CERMATu.')}
+  finally{vstup.destroy()}
+}
+// Rozpracované testy: převod a dosud vložené doplnění od chatu.
+const PREVOD='cjl-prevod';
+const prevody=()=>{try{return JSON.parse(localStorage.getItem(PREVOD))||{}}catch{return {}}};
+function ulozPrevody(p){
+  try{localStorage.setItem(PREVOD,JSON.stringify(p))}
+  catch{throw Error('Test nelze uložit. Zkontrolujte volné místo v prohlížeči.')}
+}
+function podklad(d){
+  const odp=o=>o||'?',zn=s=>s.replace(/x{5}|•{5}/g,'*****');
+  return zn('id: '+d.test+'\n'+d.texty.map(t=>`\nTEXT ${t.id}${t.nadpis?' ('+t.nadpis+')':''}\n${t.html}\n`).join('')+
+    d.ulohy.map(q=>`\nÚLOHA ${q.c} [${q.forma}]${q.texty.length?' k '+q.texty.join(', '):''}\n`+
+      [q.zadani,q.pozn,...Object.entries(q.moznosti||{}).map(([k,v])=>k+') '+v),
+      ...(q.pod||[]).map(x=>x.id+' '+x.text+(q.forma==='otevrena'?'':' = '+odp(x.odp))),
+      q.forma==='vyber'?'= '+odp(q.odp):q.forma==='serad'?'= '+q.odp.map(odp).join(', '):''].filter(Boolean).join('\n')+'\n').join('')+
+    '\nKLÍČ\n'+d.klic);
+}
+const promptProTest=d=>D.prompt+podklad(d);
+function sluc(d,patch){
+  const uplna=a=>Array.isArray(a)?a.every(Boolean):!!a;
+  const {test,texty,ulohy}=structuredClone(d);
+  return {id:test,texty,ulohy:ulohy.filter(q=>patch[q.c]).map(q=>{
+    const {typ,vysv,odp,presne,staci,spatne,kde,pod}=patch[q.c];
+    for(const [k,v] of Object.entries({typ,vysv,presne,staci,spatne,kde}))if(v!=null)q[k]=v;
+    // Odpověď načtená z klíče má přednost před chatem.
+    if(q.forma==='otevrena'?!q.pod:'odp' in q&&!uplna(q.odp))q.odp=odp;
+    const casti=Array.isArray(pod)?Object.fromEntries(pod.map(x=>[x?.id,x])):pod||{};
+    for(const x of q.pod||[]){
+      const y=casti[x.id]||casti[x.id.split('.')[1]]||{};
+      if(y.vysv!=null)x.vysv=y.vysv;
+      if(y.staci!=null)x.staci=y.staci;
+      if(q.forma==='otevrena'||!x.odp)x.odp=y.odp;
+    }
+    return q;
+  })};
+}
+
 let dbTesty;
 async function databaze(){
   dbTesty=await new Promise((resolve,reject)=>{
@@ -161,23 +217,25 @@ function chybejici(t){
   return chybi.map((c,i)=>chybi[i-1]===c-1?'':c+(chybi[i+1]===c+1?'–'+chybi.slice(i).filter((n,j)=>n===c+j).at(-1):'')).filter(Boolean).join(', ');
 }
 function sprava(){
-  const ma=D.testy.length;
+  const ma=D.testy.length,rozdelane=Object.keys(prevody());
   app.innerHTML=(ma?lista('prehled','Přidat test'):'')+`<div class="str uzke import">
     ${ma?'':'<div class="uvod"><h1>Čeština k&nbsp;maturitě</h1></div>'}
-    <ol><li>Na <a href="https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk" target="_blank" rel="noopener">webu CERMATu</a> vyberte zadání a klíč ze stejného termínu.</li>
-    <li>Obě PDF přiložte v chatu <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> a pošlete s tímto promptem.
-    <button class="btn hl" id="prompt">Zkopírovat prompt</button></li>
-    <li>Odpověď z chatu nahrajte jako soubor nebo vložte jako text.
+    <ol><li>Na <a href="https://maturita.cermat.gov.cz/menu/testy-a-zadani-z-predchozich-obdobi/cesky-jazyk-a-literatura/testy-a-zadani-cesky-jazyk" target="_blank" rel="noopener">webu CERMATu</a> stáhněte zadání a klíč ze stejného termínu.
+    <input type="file" id="pdf" multiple accept=".pdf" hidden>
+    <button class="btn" id="vyberpdf">Vybrat obě PDF <span>nebo je sem přetáhněte</span></button></li>
+    <li>Zkopírujte prompt, test už je v něm, a pošlete ho v chatu <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> nebo <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>.
+    ${rozdelane.map(id=>`<button class="btn hl" data-prompt="${esc(id)}">Zkopírovat prompt: ${esc(nazevTestu(id))}</button>`).join('')||'<button class="btn" disabled>Zkopírovat prompt</button>'}</li>
+    <li>Vložte odpověď z chatu.
+    <textarea rows="3" id="json" aria-label="Odpověď z chatu" spellcheck="false"></textarea>
+    <button class="btn" id="vlozit">Přidat test</button>
     <input type="file" id="soubory" multiple accept=".json,.txt" hidden>
-    <button class="btn" id="vyber">Vybrat soubory JSON <span>nebo je sem přetáhněte</span></button>
-    <textarea rows="3" id="json" aria-label="Odpověď z chatu" placeholder="Vložte JSON z chatu" spellcheck="false"></textarea>
-    <button class="btn" id="vlozit">Načíst text</button></li></ol>
+    <button class="btn" id="vyber">Nahrát odpověď jako soubor</button></li></ol>
     <div id="chyba" role="alert"></div>
     <p class="tl">Nahrané testy zůstanou jen v tomto prohlížeči.</p>
     ${ma?`<section><h2>Nahrané testy</h2>${D.testy.map(t=>`<div class="radek"><div>${esc(t.nazev)}<p class="tl">${chybejici(t)?'Chybí úlohy '+chybejici(t):ul(t.ulohy.length)}</p></div><button class="btn" data-id="${esc(t.id)}" aria-label="Odebrat ${esc(t.nazev)}">Odebrat</button></div>`).join('')}</section>`:'<button class="btn" id="ukazka">Vyzkoušet vymyšlené úlohy</button>'}
   </div>`;
   obyc();
-  const chyba=$('#chyba'),pole=$('#soubory'),vyber=$('#vyber');
+  const chyba=$('#chyba'),pole=$('#soubory'),vyber=$('#vyber'),pdf=$('#pdf'),cil=$('#vyberpdf');
   function kopie(b,s){
     b.setAttribute('aria-live','polite');
     b.onclick=async()=>{
@@ -188,13 +246,40 @@ function sprava(){
       }
     };
   }
-  kopie($('#prompt'),D.prompt);
+  for(const b of $$('[data-prompt]'))kopie(b,promptProTest(prevody()[b.dataset.prompt]));
+  // Odpověď k převedenému testu se přidá k předchozím částem, takže stačí poslat jen chybějící nebo opravené úlohy.
+  function dopln(d){
+    if(!objekt(d?.ulohy))return d;
+    const p=prevody(),id=d.id??(rozdelane.length===1?rozdelane[0]:'');
+    if(!Object.hasOwn(p,id))throw Error('Nejdřív vyberte PDF, ke kterým odpověď patří.');
+    p[id].patch={...p[id].patch,...d.ulohy};
+    ulozPrevody(p);
+    return sluc(p[id],p[id].patch);
+  }
+  async function vyberPdf(soubory){
+    const popisek=cil.innerHTML;
+    chyba.replaceChildren();
+    cil.disabled=true;cil.textContent='Převádím PDF…';
+    try{
+      const d=await prevedPdf([...soubory]),p=prevody();
+      p[d.test]=d;
+      ulozPrevody(p);
+      if(cil.isConnected){sprava();$(`[data-prompt="${d.test}"]`).focus()}
+    }catch(e){
+      cil.innerHTML=popisek;cil.disabled=false;
+      chyba.textContent=e.message;
+      chyba.scrollIntoView({block:'nearest'});
+    }
+  }
   async function nahrat(soubory,odebrat){
+    let doplneni=false;
     chyba.replaceChildren();
     try{
       if(!dbTesty)throw Error('Povolte ukládání dat pro tento web a obnovte stránku.');
       const davka=(await Promise.all([...soubory].map(s=>typeof s==='string'?s:s.text()))).flatMap(rozbal);
-      const nove=await zmen(davka,odebrat);
+      doplneni=davka.some(d=>objekt(d?.ulohy));
+      const nove=await zmen(davka.map(dopln),odebrat);
+      ulozPrevody(Object.fromEntries(Object.entries(prevody()).filter(([id])=>!nove.some(t=>t.id===id&&!chybejici(t)))));
       if(!odebrat)navigator.storage?.persist?.().catch(()=>{});
       D.testy=nove;
       indexuj();
@@ -204,16 +289,22 @@ function sprava(){
       chyba.textContent=e.message;
       if(dbTesty&&!odebrat){
         const b=document.createElement('button');b.className='btn';b.textContent='Zkopírovat chybu pro chat';
-        chyba.append(b);kopie(b,'Oprav poslední JSON a vrať znovu celý test nebo jeho opravovanou část. '+e.message);
+        chyba.append(b);kopie(b,(doplneni?'Oprav tyto chyby a vrať JSON ve stejném tvaru, stačí jen opravené úlohy. ':'Oprav poslední JSON a vrať znovu celý test nebo jeho opravovanou část. ')+e.message);
       }
       chyba.scrollIntoView({block:'nearest'});
     }
   }
   vyber.onclick=()=>pole.click();
   pole.onchange=()=>{if(pole.files.length)nahrat(pole.files);pole.value=''};
-  vyber.ondragover=e=>{e.preventDefault();vyber.classList.add('nad')};
-  vyber.ondragleave=()=>vyber.classList.remove('nad');
-  vyber.ondrop=e=>{e.preventDefault();vyber.ondragleave();if(e.dataTransfer.files.length)nahrat(e.dataTransfer.files)};
+  cil.onclick=()=>pdf.click();
+  pdf.onchange=()=>{if(pdf.files.length)vyberPdf(pdf.files);pdf.value=''};
+  cil.ondragover=e=>{e.preventDefault();cil.classList.add('nad')};
+  cil.ondragleave=()=>cil.classList.remove('nad');
+  cil.ondrop=e=>{
+    e.preventDefault();cil.ondragleave();
+    const f=[...e.dataTransfer.files];
+    if(f.length)f.every(x=>/\.(json|txt)$/i.test(x.name))?nahrat(f):vyberPdf(f);
+  };
   $('#vlozit').onclick=()=>nahrat([$('#json').value]);
   if(!ma)$('#ukazka').onclick=()=>nahrat([JSON.stringify(D.priklad)]);
   for(const b of $$('[data-id]'))b.onclick=()=>{
