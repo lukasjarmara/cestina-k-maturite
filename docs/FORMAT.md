@@ -66,7 +66,7 @@ Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi forma
 |---|---|
 | `presne` | `true`: záleží na diakritice a velikosti písmen. `false`: nezáleží. |
 | `staci` | Kolik položek z `odp` stačí uvést. |
-| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. `build.py` je najde sám podle podobnosti, vyplňte je jen tehdy, když se splete. Každé musí být v textu právě jednou. |
+| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. Když chybí, `build.py` je odhadne podle podobnosti a může se splést. Každé musí být v textu právě jednou. |
 | `kde` | Jen u typu `pravopis-oprav-text`: část textu, kde se hledá, např. `"ve druhé části"`. |
 
 ### Obrázek místo textu podúlohy

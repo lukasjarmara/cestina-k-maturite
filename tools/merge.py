@@ -51,6 +51,11 @@ def run(t):
                     if not ok(x.get('odp')): E.append(f'{x["id"]}: odp musí být [["varianta","varianta"],["další slovo"]]')
             elif not ok(q.get('odp')): E.append(f'{c}: odp musí být [["varianta","varianta"],["další slovo"]]')
             if 'presne' not in q: E.append(f'{c}: chybí presne true/false')
+        if q.get('typ')=='pravopis-oprav-text':
+            w=re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*",'\n'.join(re.sub(r'<[^>]+>','',tx[i]['html']) for i in q['texty'] if i in tx)); z=q.get('spatne')
+            if not z: W.append(f'{c}: chybí "spatne" (chybná slova z textu), program by je jen odhadoval')
+            elif len(z)!=len(q.get('odp') or []): E.append(f'{c}: "spatne" má mít stejně slov jako odp')
+            else: E+=[f'{c}: spatne „{b}“ není v textu právě jednou' for b in z if w.count(b)!=1]
         for i in q['texty']:
             if i not in tx: E.append(f'{c}: text {i} neexistuje')
         if re.search('výchozí|TEXTU',strip(q['zadani'])) and not q['texty']: W.append(f'{c}: zadání mluví o výchozím textu, ale žádný není přiřazen')
