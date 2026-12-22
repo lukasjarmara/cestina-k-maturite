@@ -1,4 +1,7 @@
 """python3 tools/stahni.py  -> stáhne zadání, klíče a komentáře z webu CERMATu do src/pdf/ (jen to, co ještě chybí)"""
+import sys
+for stream in (sys.stdout,sys.stderr):
+    if stream: stream.reconfigure(encoding='utf-8')
 import html,os,re,time,urllib.parse,urllib.request
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WEB='https://maturita.cermat.gov.cz'

@@ -1,14 +1,14 @@
 # Formát dat
 
-Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi formami úloh je v [`ukazka/2000i.json`](../ukazka/2000i.json).
+Jeden soubor JSON obsahuje jeden test nebo jeho část. Příklad se všemi formami úloh je v [`ukazka/2000i.json`](../ukazka/2000i.json).
 
-`<test>` je rok a písmeno termínu: `j` jaro, `p` podzim, `m` mimořádný termín, `i` ilustrační test. Třeba `2026j`.
+`id` je rok a písmeno termínu: `j` jaro, `p` podzim, `m` mimořádný termín, `i` ilustrační test. Třeba `2026j`.
 
 ```json
 {
-  "test": "2000i",
+  "id": "2000i",
   "texty": [
-    { "id": "t1", "nadpis": "TEXT 1", "html": "Text se značkami <b> <i> <u>.\nNový řádek je \\n." }
+    { "id": "t1", "nadpis": "TEXT 1", "html": "<u>Eva</u> čte.\nVenku prší." }
   ],
   "ulohy": [
     {
@@ -17,15 +17,17 @@ Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi forma
       "body": 1,
       "texty": ["t1"],
       "forma": "vyber",
-      "zadani": "Otázka",
+      "zadani": "Jakým větným členem je podtržené slovo?",
       "pozn": "(Poznámka pod otázkou.)",
-      "moznosti": { "A": "…", "B": "…", "C": "…", "D": "…" },
+      "moznosti": { "A": "předmět", "B": "podmět", "C": "přívlastek" },
       "odp": "B",
-      "vysv": "Proč platí B."
+      "vysv": "Kdo čte? Eva. Je původcem děje, předmět by označoval například čtenou knihu."
     }
   ]
 }
 ```
+
+Web přijímá i původní klíč `test` místo `id`, pole testů a sestavený `dist/data.json`. Název `nazev` je nepovinný. Části se stejným `id` se spojují podle čísla úlohy. Novější úloha nahradí starší. Každá část má obsahovat všechny své výchozí texty se stejnými identifikátory. Úplný test má úlohy 1–32 za 50 bodů.
 
 ## Text
 
@@ -33,7 +35,7 @@ Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi forma
 |---|---|
 | `id` | `t` + číslo první úlohy, ke které patří (`t12`). Víc textů u stejných úloh: `t12-1`, `t12-2`. |
 | `nadpis` | Nepovinný, např. `TEXT 1`. |
-| `html` | Povolené jsou jen značky `<b>`, `<i>`, `<u>`. Řádek je `\n`, mezera mezi slokami `\n\n`. Řádky s ` \| ` se vykreslí jako tabulka. |
+| `html` | Povolené jsou jen značky `<b>`, `<i>`, `<u>`. Řádek je `\n`, mezera mezi slokami `\n\n`. Tabulky rozepište po řádcích bez oddělovačů. |
 
 ## Úloha
 
@@ -45,10 +47,10 @@ Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi forma
 | `texty` | Seznam `id` textů, které se u úlohy zobrazí. Bez textu `[]`. |
 | `forma` | Způsob odpovědi, viz níže. |
 | `zadani`, `pozn` | Otázka a menší poznámka pod ní. |
-| `moznosti` | Možnosti `A` až `F`. |
+| `moznosti` | Tři až šest možností od `A` bez mezer v řadě. |
 | `pod` | Podúlohy `{ "id": "1.1", "text": "…", "odp": …, "vysv": "…" }`. |
 | `odp` | Správná odpověď, tvar závisí na formě. |
-| `vysv` | Vysvětlení po odpovědi. |
+| `vysv` | U `an` a `prirad` alespoň 15 znaků u každé podúlohy, jinak alespoň 40 znaků u úlohy. |
 
 ### Formy a tvar `odp`
 
@@ -66,12 +68,12 @@ Jeden test je jeden soubor `data/<test>.json`. Úplný příklad se všemi forma
 |---|---|
 | `presne` | `true`: záleží na diakritice a velikosti písmen. `false`: nezáleží. |
 | `staci` | Kolik položek z `odp` stačí uvést. |
-| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. Když chybí, `build.py` je odhadne podle podobnosti a může se splést. Každé musí být v textu právě jednou. |
+| `spatne` | Jen u typu `pravopis-oprav-text`: chybná slova přesně tak, jak stojí v textu, ve stejném pořadí jako `odp`. Vyplňte vždy. Při chybějícím seznamu je aplikace i `build.py` odhadnou podle podobnosti a mohou se splést. Každé musí být v textu právě jednou. |
 | `kde` | Jen u typu `pravopis-oprav-text`: část textu, kde se hledá, např. `"ve druhé části"`. |
 
 ### Obrázek místo textu podúlohy
 
-`"obr": "data/soubor.png"` a `"popis": "co na něm je"` u položky v `pod`. Obrázek se při sestavení vloží přímo do dat.
+`"obr": "data/soubor.png"` a `"popis": "co na něm je"` u položky v `pod`. Tato cesta funguje jen pro místní sestavení. Web přijímá v `obr` jen obrázek vložený přímo jako `data:image/png;base64,…` (také JPEG nebo WebP) s textovým popisem v `popis`. Takto ho vloží i sestavení do `dist/data.json`.
 
 ## Bodování
 

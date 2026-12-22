@@ -37,14 +37,14 @@ Klíče v úloze přepisují draft. `moznosti` a `pod` se slučují po položká
 - `forma`: `vyber` | `an` (A = ano, N = ne) | `prirad` | `serad` | `otevrena`. Měň jen při chybě převodu.
 - `odp` u otevřených úloh: seznam hledaných položek, každá je seznam přijatelných zápisů: `[["mýdlo"],["brambory","brambor"]]`. U otevřené úlohy s podúlohami patří `odp` ve stejném tvaru ke každé podúloze v `pod`. Zahrň varianty, které uvádí klíč nebo komentář (např. `["Molière","Jean-Baptiste Poquelin"]`, `["Seifert","Jaroslav Seifert"]`). Zvratné „(se)“ vynech. Když je v klíči část odpovědi v závorce, uveď zápis s ní i bez ní. Pokud stačí jen některé z položek, přidej `"staci": 1`. Když se má napsat „nespisovný tvar – spisovný tvar“, jsou to dvě položky.
 - `presne`: `true`, když klíč vyžaduje bezchybný zápis (hlavně opravy pravopisu), jinak `false` (toleruje se diakritika a velikost písmen).
-- `vysv`: česky, správně a stručně, 1–4 věty. Řekni pravidlo nebo důkaz, proč je správná odpověď správná, a u výběru i proč neplatí nejlákavější špatná možnost. Vycházej z oficiálního komentáře, ale piš vlastními slovy pro studenta. Kde komentář není nebo jen odkazuje na barevné vyznačení v textu, zdůvodni sám z textu. NIKDY nepiš vysvětlení, které odporuje klíči. Nepiš „podle klíče“, „podle CERMATu“ ani vatu typu „správná odpověď je B, protože je správná“. Když odkazuješ na možnost, piš její písmeno.
-  - forma `an` a `prirad`: vysvětlení patří ke každé podúloze do `pod[id].vysv` (1–2 věty, u `an` ocituj krátký důkaz z textu), společné `vysv` je nepovinné.
+- `vysv`: česky, správně a stručně, 1–4 věty, u společného vysvětlení alespoň 40 znaků. Řekni pravidlo nebo důkaz, proč je správná odpověď správná, a u výběru i proč neplatí nejlákavější špatná možnost. Vycházej z oficiálního komentáře, ale piš vlastními slovy pro studenta. Kde komentář není nebo jen odkazuje na barevné vyznačení v textu, zdůvodni sám z textu. NIKDY nepiš vysvětlení, které odporuje klíči. Nepiš „podle klíče“, „podle CERMATu“ ani vatu typu „správná odpověď je B, protože je správná“. Když odkazuješ na možnost, piš její písmeno.
+  - forma `an` a `prirad`: vysvětlení patří ke každé podúloze do `pod[id].vysv` (1–2 věty, alespoň 15 znaků, u `an` ocituj krátký důkaz z textu), společné `vysv` je nepovinné.
   - `serad`: ukaž, podle čeho na sebe části navazují.
   - oprava chyb v textu: ke každému slovu chybný tvar → správný tvar a pravidlo.
 - `kde` (jen oprava chyb v textu): když se má hledat jen v části textu, napiš kterou, např. `"kde": "ve druhé části"`.
-- `spatne` (jen oprava chyb v textu): chybná slova přesně podle textu, ve stejném pořadí jako `odp`. Vyplň je vždy.
+- `spatne` (jen oprava chyb v textu): chybná slova přesně podle textu, ve stejném pořadí jako `odp`. Vyplň je vždy. Každé musí být v textu právě jednou.
 - `obr`, `popis` u podúlohy: když je text potřeba vidět jako obrázek, ulož výřez do `data/<test>-<podúloha>.png` (jediný soubor, který smíš zapsat mimo `patch/`), do `obr` napiš jeho cestu a do `popis` co na něm je.
-- Povolené značky jsou jen `<b> <i> <u>`, nový řádek je `\n`.
+- Povolené párové značky jsou jen `<b> <i> <u>`, nový řádek je `\n`.
 
 ## Co v draftu zkontrolovat a opravit
 1. Zadání se dvěma tvrzeními/medailonkem/ukázkou bývá slité a přeházené: tučná část je v `zadani`, zbytek v `pozn`. Pokud vedle zadání patří ještě posuzovaný text, zapiš `zadani` znovu celé ve správném pořadí s `\n` a z `pozn` ho odstraň. V `pozn` nech jen skutečné poznámky v závorce.

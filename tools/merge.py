@@ -1,15 +1,18 @@
 """python3 tools/merge.py 2026j  -> sloučí draft+patch do data/, vypíše CHYBY a VAROVÁNÍ"""
-import json,sys,re,glob,os
+import sys
+for stream in (sys.stdout,sys.stderr):
+    if stream: stream.reconfigure(encoding='utf-8')
+import json,re,glob,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PATCH=os.environ.get('PATCH_DIR','patch'); DATA=os.environ.get('DATA_DIR','data')
 strip=lambda s:re.sub(r'</?[biu]>','',s)
 sq=lambda s:re.sub(r'[\s\ue000-\uf8ff\x00-\x08\u200b\u00ad]+','',strip(s)).replace('Ɣ','•').lower()
-TYPY=[l.split('|')[0].strip() for l in open('tools/typy.txt') if '|' in l] if os.path.exists('tools/typy.txt') else []
+TYPY=[l.split('|')[0].strip() for l in open('tools/typy.txt',encoding='utf-8') if '|' in l] if os.path.exists('tools/typy.txt') else []
 os.makedirs(DATA,exist_ok=True)
 def run(t):
     E=[];W=[]
-    d=json.load(open(f'draft/{t}.json')); orig=json.load(open(f'draft/{t}.json'))
-    try: p=json.load(open(f'{PATCH}/{t}.json'))
+    d=json.load(open(f'draft/{t}.json',encoding='utf-8')); orig=json.load(open(f'draft/{t}.json',encoding='utf-8'))
+    try: p=json.load(open(f'{PATCH}/{t}.json',encoding='utf-8'))
     except Exception as e: print(t,'CHYBA: patch nelze načíst:',e); return 1
     tx={x['id']:x for x in d['texty']}
     for k,v in p.get('texty',{}).items():
@@ -59,7 +62,7 @@ def run(t):
         for i in q['texty']:
             if i not in tx: E.append(f'{c}: text {i} neexistuje')
         if re.search('výchozí|TEXTU',strip(q['zadani'])) and not q['texty']: W.append(f'{c}: zadání mluví o výchozím textu, ale žádný není přiřazen')
-    src=sq(re.sub(r'===== STRANA \d+ =====','',open(f'src/rich/{t}_test.txt').read()))
+    src=sq(re.sub(r'===== STRANA \d+ =====','',open(f'src/rich/{t}_test.txt',encoding='utf-8').read()))
     def chk(w,s):
         for part in s.split('\n'):
             a=sq(part)
@@ -85,12 +88,12 @@ def run(t):
             for x,y in zip(a['pod'],b['pod']):
                 if x['odp'] and x['odp']!=y['odp']: W.append(f'{y["id"]}: odpověď {y["odp"]} se liší od klíče {x["odp"]}')
         if b['forma']=='otevrena':
-            kl=re.sub('[()]','',sq(''.join(open(f).read() for f in glob.glob(f'src/rich/{t}_klic*.txt'))))
+            kl=re.sub('[()]','',sq(''.join(open(f,encoding='utf-8').read() for f in glob.glob(f'src/rich/{t}_klic*.txt'))))
             for w,o in [(str(b['c']),b.get('odp') or [])]+[(x['id'],x.get('odp') or []) for x in b.get('pod',[])]:
                 for g in o:
                     if isinstance(g,list) and not any(re.sub('[()]','',sq(z)) in kl for z in g if isinstance(z,str)): W.append(f'{w}: {g} není v klíči')
     if sum(q['body'] for q in d['ulohy'])!=50 or len(d['ulohy'])!=32: E.append('počet úloh/bodů')
-    json.dump(d,open(f'{DATA}/{t}.json','w'),ensure_ascii=False,indent=1)
+    json.dump(d,open(f'{DATA}/{t}.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     print(f'{t}: CHYB {len(E)}, VAROVÁNÍ {len(W)}')
     for e in E: print('  CHYBA',e)
     for w in W: print('  varování',w)

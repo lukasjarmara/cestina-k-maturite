@@ -1,11 +1,29 @@
 """python3 tools/build.py            data/ -> dist/ (index.html + data.json, cestina-k-maturite.html = vše v jednom souboru)
+python3 tools/build.py --web      veřejný web bez soukromých úloh -> web/
 python3 tools/build.py --ukazka   totéž z vymyšlených úloh v ukazka/"""
 import base64,json,os,re,sys
+from pathlib import Path
+for stream in (sys.stdout,sys.stderr):
+    if stream: stream.reconfigure(encoding='utf-8')
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-UK='--ukazka' in sys.argv; SL='ukazka' if UK else 'data'
 typy=[]
 for l in open('tools/typy.txt',encoding='utf-8'):
     if '|' in l: a=[x.strip() for x in l.split('|')]; typy.append(dict(id=a[0],nazev=a[1],popis=a[2],skup=a[3]))
+def read(path): return Path(path).read_text(encoding='utf-8')
+h=read('app/index.html')
+tag='<script type="application/json" id="data">'
+if '--web' in sys.argv:
+    if sys.argv[1:]!=['--web']: sys.exit('Volbu --web použijte samostatně.')
+    prompt=read('docs/CHAT.md').replace('{{TYPY}}',read('tools/typy.txt'))
+    web=dict(typy=typy,testy=[],prompt=prompt,priklad=json.loads(read('ukazka/2000i.json')))
+    js=json.dumps(web,ensure_ascii=False).replace('<','\\u003c')
+    h=h.replace('/* nahrani */',read('app/nahrani.js')).replace(tag,tag+js)
+    Path('web').mkdir(exist_ok=True)
+    Path('web/index.html').write_text(h,encoding='utf-8')
+    sys.exit(0)
+
+# Zdroje soukromého sestavení vybíráme až po ukončení veřejného sestavení.
+UK='--ukazka' in sys.argv; SL='ukazka' if UK else 'data'
 def naz(t): return {'i':'Ilustrační test','j':'Jaro','p':'Podzim','m':'Mimořádný termín'}[t[4]]+' '+t[:4]
 W=re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 def ed(a,b):                                   # Levenshteinova vzdálenost
@@ -38,8 +56,7 @@ for t in sorted((f[:-5] for f in os.listdir(SL) if f.endswith('.json')),key=lamb
     testy.append(T)
 js=json.dumps(dict(typy=typy,testy=testy,**({'ukazka':1} if UK else {})),ensure_ascii=False,separators=(',',':'))
 js=re.sub(r'x{5}|•{5}','*****',js)             # vynechané místo se v testech značí různě
-h=open('app/index.html',encoding='utf-8').read(); os.makedirs('dist',exist_ok=True)
+os.makedirs('dist',exist_ok=True)
 open('dist/index.html','w',encoding='utf-8').write(h); open('dist/data.json','w',encoding='utf-8').write(js)
-tag='<script type="application/json" id="data">'
 open('dist/cestina-k-maturite.html','w',encoding='utf-8').write(h.replace(tag,tag+js.replace('<','\\u003c')))
 print(sum(len(t['ulohy']) for t in testy),'úloh,',len(js.encode())//1000,'kB')

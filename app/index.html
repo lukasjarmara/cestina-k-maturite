@@ -220,6 +220,21 @@ td{border:1px solid var(--hrana);padding:6px 10px;vertical-align:top}
   .rok .t{grid-auto-flow:row;grid-template-columns:1fr 1fr}.rok a:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (prefers-reduced-motion:no-preference){.moz,.btn,.anne button{transition:background .12s,border-color .12s}}
+.import ol{list-style:decimal;padding-left:1.55em;max-width:65ch}
+.import li::marker{font-weight:700;color:var(--pero)}
+.import li+li{margin-top:22px}
+.import li a,.sprava{color:var(--pero);text-decoration:underline;text-underline-offset:3px}
+.import textarea::placeholder{color:var(--tlum);opacity:1}
+.import li button,#chyba button{display:block;margin-top:10px}
+.import textarea{display:block;width:100%;margin-top:12px;padding:12px;font:inherit;color:inherit;background:var(--ground);border:1.5px solid var(--hrana);border-radius:10px;resize:vertical}
+#vyber{width:100%;background:var(--plocha);border-style:dashed;padding:18px}
+#vyber span{display:block;font-weight:400;color:var(--tlum);margin-top:4px}
+#vyber.nad{border-color:var(--pero);background:var(--perop)}
+#chyba{color:var(--zle);overflow-wrap:anywhere}
+#chyba:empty{margin:0}
+.radek,.hlavicka{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.radek{border-top:1px solid var(--hrana);padding:10px 0;overflow-wrap:anywhere}
+.sprava{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 </style>
 </head>
 <body>
@@ -299,7 +314,8 @@ function vyplneno(q,a){
 /* vykreslení úlohy */
 let minule='', akt=null, otevr=null, verdikt=null;      // akt = políčko, kam jde slovo z textu; otevr = otevřené tvrzení u přiřazování
 const jeOprava=q=>!!q.spatne;
-const podText=x=>x.obr?`<img src="${x.obr}" alt="${esc(x.popis||'')}" width="260">`:blok(x.text);
+const bezpecnyObr=s=>typeof s==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
+const podText=x=>bezpecnyObr(x.obr)?`<img src="${esc(x.obr)}" alt="${esc(x.popis||'')}" width="260">`:blok(x.text);
 const holy=s=>String(s).replace(/<[^>]+>/g,'');
 const SLOVO=/\p{L}+(?:-\p{L}+)*/gu;
 let slovaTextu=[];
@@ -322,8 +338,8 @@ const NAV=['','jednu chybu','dvě chyby','tři chyby','čtyři chyby'];
 const pozn=q=>{const p=q.forma==='otevrena'?(q.pozn||'').replace(/^\(|\)$/g,'').split(/(?<=\.)\s+/).filter(v=>!/^(Za chybu|Chybějící dílčí|Zápis jak|Maximální dosaž|Doporučení|Netipujte|Opravte pouze)/.test(v)).join(' '):q.pozn;return p?`<p class="pozn">${f(p)}</p>`:''};
 function navodOpravy(q){
   const p=holy(q.pozn||'').replace(/^\(|\)$/g,'').split(/(?<=\.)\s+/).filter(v=>/zapsán[aoy]? správně|napsán[aoy]? správně|není chybné/.test(v)).join(' ');
-  return `<div class="navod"><h2 class="zad" id="zad" tabindex="-1">Najděte ${q.kde||'v textu'} ${NAV[q.odp.length]}. Klepněte na slovo a přepište ho.</h2>${p?`<p class="pozn">${esc(p)}</p>`:''}</div>`}
-const moz=(l,t,{st='',p,on=false,dis=false,akce='v',znak=l,maly=''})=>`<button class="moz ${st}" data-a="${akce}" data-v="${l}"${p?` data-p="${esc(p)}"`:''} aria-pressed="${on}"${dis?' disabled':''}><b>${znak}</b><span>${f(t)}${maly?`<small>${maly}</small>`:''}</span></button>`;
+  return `<div class="navod"><h2 class="zad" id="zad" tabindex="-1">Najděte ${esc(q.kde||'v textu')} ${NAV[q.odp.length]||q.odp.length+' chyb'}. Klepněte na slovo a přepište ho.</h2>${p?`<p class="pozn">${esc(p)}</p>`:''}</div>`}
+const moz=(l,t,{st='',p,on=false,dis=false,akce='v',znak=l,maly=''})=>`<button class="moz ${st}" data-a="${akce}" data-v="${esc(l)}"${p?` data-p="${esc(p)}"`:''} aria-pressed="${on}"${dis?' disabled':''}><b>${esc(znak)}</b><span>${f(t)}${maly?`<small>${maly}</small>`:''}</span></button>`;
 function htmlOdpovedi(q,a,hot,r,uzn){
   if(q.forma==='vyber')return Object.entries(q.moznosti).map(([l,t])=>moz(l,t,{st:hot?(l===q.odp?'ok':l===a?'zle':'jinde'):'',on:a===l,dis:hot})).join('');
   if(q.forma==='serad'){
@@ -331,14 +347,14 @@ function htmlOdpovedi(q,a,hot,r,uzn){
     if(hot)return `<div class="slozene">${q.odp.map((l,i)=>moz(l,q.moznosti[l],{st:z[i]===l?'ok':'zle',dis:true,akce:'s',znak:i+1,maly:z[i]===l?'':z.includes(l)?`Dali jste na ${z.indexOf(l)+1}. místo`:''})).join('')}</div>`;
     return `<div class="slozene">${z.map((l,i)=>moz(l,q.moznosti[l],{on:true,akce:'s',znak:i+1})).join('')}</div>`+Object.entries(q.moznosti).filter(([l])=>!z.includes(l)).map(([l,t])=>moz(l,t,{akce:'s'})).join('')}
   if(q.forma==='an')return `<div>${q.pod.map(x=>{const v=a?.[x.id],dobre=v===x.odp;
-    return `<div class="pod an" data-pod="${esc(x.id)}"><div class="t"><em>${esc(x.id)}</em>${podText(x)}</div><div class="anne" role="group" aria-label="${esc(x.id)}">${['A','N'].map(l=>`<button class="${hot?(l===x.odp?'ok':v===l?'zle':''):''}" data-a="p" data-p="${esc(x.id)}" data-v="${l}" aria-pressed="${v===l}"${hot?' disabled':''}>${l==='A'?'Ano':'Ne'}</button>`).join('')}</div>${hot&&x.vysv?dobre?`<details class="pv"><summary>Správně, proč?</summary>${f(x.vysv)}</details>`:`<p class="pv zle">${f(x.vysv)}</p>`:''}</div>`}).join('')}</div>`;
+    return `<div class="pod an" data-pod="${esc(x.id)}"><div class="t"><em>${esc(x.id)}</em>${podText(x)}</div><div class="anne" role="group" aria-label="${esc(x.id)}">${['A','N'].map(l=>`<button class="${hot?(l===x.odp?'ok':v===l?'zle':''):''}" data-a="p" data-p="${esc(x.id)}" data-v="${esc(l)}" aria-pressed="${v===l}"${hot?' disabled':''}>${l==='A'?'Ano':'Ne'}</button>`).join('')}</div>${hot&&x.vysv?dobre?`<details class="pv"><summary>Správně, proč?</summary>${f(x.vysv)}</details>`:`<p class="pv zle">${f(x.vysv)}</p>`:''}</div>`}).join('')}</div>`;
   if(q.forma==='prirad'){
     const kdo=l=>q.pod.find(y=>a?.[y.id]===l)?.id;
     if(!hot&&otevr===null)otevr=q.pod.find(x=>!a?.[x.id])?.id||'';
     return `<div>${q.pod.map(x=>{const v=a?.[x.id];let o='';
-      if(hot)o=(v&&v!==x.odp?`<p class="vybrano zle"><b>${v}</b><span>${f(q.moznosti[v])}</span></p>`:'')+`<p class="vybrano ok"><b>${x.odp}</b><span>${f(q.moznosti[x.odp])}</span></p>`+(x.vysv?`<p class="pv" style="margin-top:8px">${f(x.vysv)}</p>`:'');
+      if(hot)o=(v&&v!==x.odp?`<p class="vybrano zle"><b>${esc(v)}</b><span>${f(q.moznosti[v])}</span></p>`:'')+`<p class="vybrano ok"><b>${esc(x.odp)}</b><span>${f(q.moznosti[x.odp])}</span></p>`+(x.vysv?`<p class="pv" style="margin-top:8px">${f(x.vysv)}</p>`:'');
       else if(otevr===x.id)o=`<div class="prir">${Object.entries(q.moznosti).map(([l,t])=>{const k=kdo(l);return moz(l,t,{akce:'p',p:x.id,on:v===l,st:k&&k!==x.id?'jinde':'',maly:k&&k!==x.id?`Teď u ${esc(k)}`:''})}).join('')}</div>`;
-      else o=`<button class="vybrano${v?'':' nic'}" data-a="otevri" data-v="${esc(x.id)}">${v?`<b>${v}</b><span>${f(q.moznosti[v])}</span>`:'Vybrat'}</button>`;
+      else o=`<button class="vybrano${v?'':' nic'}" data-a="otevri" data-v="${esc(x.id)}">${v?`<b>${esc(v)}</b><span>${f(q.moznosti[v])}</span>`:'Vybrat'}</button>`;
       return `<div class="pod" data-pod="${esc(x.id)}"><div class="t"><em>${esc(x.id)}</em>${podText(x)}</div>${o}</div>`}).join('')}</div>`}
   const mista=casti(q).flatMap((x,i)=>Array.from({length:poli(q,x)},(_,j)=>[i,j]));
   if(q.tuk&&!hot&&!akt)akt=(mista.find(([i,j])=>!a?.[i]?.[j])||mista[0]).join();
@@ -348,12 +364,12 @@ function htmlOdpovedi(q,a,hot,r,uzn){
       `<input data-i="${i}" data-j="${j}" value="${esc(d[j]||'')}" aria-label="Odpověď ${q.pod?.length?esc(x.id)+' ':''}${n>1?j+1:''}" class="${hot?(c?.hit[j]||uzn?'ok':'zle'):q.tuk&&akt===i+','+j?'akt':''}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"${hot?' readonly':''}>`).join('')}</div>${hot&&(c?.chyb||uzn)?`<p class="spr">Správně: <b>${esc(spr)}</b></p>`:''}${hot&&q.pod?.length&&x.vysv?`<p class="pv" style="margin-top:6px">${f(x.vysv)}</p>`:''}</div>`}).join('')}</div>`;
 }
 function htmlVerdikt(q,a,r,uzn){
-  const ok=r.ok||uzn,cast=!ok&&r.b>0;let h=ok?'Správně':cast?`Částečně správně, ${bodu(r.b)} z ${q.body}`:q.forma==='vyber'?`Špatně, správně je ${q.odp}`:'Špatně';
+  const ok=r.ok||uzn,cast=!ok&&r.b>0;let h=ok?'Správně':cast?`Částečně správně, ${bodu(r.b)} z ${q.body}`:q.forma==='vyber'?`Špatně, správně je ${esc(q.odp)}`:'Špatně';
   if(jeOprava(q)&&!ok){const n=r.casti[0].hit.filter(Boolean).length,m=(a?.[0]||[]).length-n;h=`Opravili jste ${n} z ${q.odp.length}`+(m>0?`, ${m} navíc nebo špatně`:'')}
   return `<p class="verd" role="status">${h}</p>${q.vysv?`<div class="vysl" id="vysl" tabindex="0">${f(q.vysv)}</div>`:''}`}
 const IK=(d,n=22)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const mrizHtml=(ids,i,st)=>`<div class="mriz">${ids.map((id,j)=>{const[c,p]=st(id);return `<button data-a="jdi" data-v="${j}" class="${c}" aria-current="${i===j}" aria-label="Úloha ${j+1}${p?', '+p:''}">${j+1}</button>`}).join('')}</div>`;
-const lista=(kam,nadpis,pod='',vpravo='')=>`<header class="lista"><a class="ik" href="#${kam}" aria-label="Zpět">${IK('M15 5l-7 7 7 7')}</a><div class="n"><h1>${nadpis}</h1>${pod?`<p>${pod}</p>`:''}</div>${vpravo}</header>`;
+const lista=(kam,nadpis,pod='',vpravo='')=>`<header class="lista"><a class="ik" href="#${esc(kam)}" aria-label="Zpět">${IK('M15 5l-7 7 7 7')}</a><div class="n"><h1>${nadpis}</h1>${pod?`<p>${pod}</p>`:''}</div>${vpravo}</header>`;
 /* celá obrazovka úlohy: hlavička, text, otázka, spodní lišta */
 function obrazovka({q,a,hot,r,uzn,kam,nadpis,ids,i,st,cas='',tlac,pred='',skok,konec=''}){
   document.body.classList.add('drzi');
@@ -385,12 +401,15 @@ function stat(ids){let o=0,z=0;ids.forEach(id=>{const p=S.p[id];if(p)p.o?o++:z++
 const typRadek=t=>{const s=stat(TY[t.id].ids),d=s.o+s.z;return `<li><a class="typ" href="#typ-${t.id}"><span>${esc(t.nazev)}</span>${d?`<span class="mira" aria-hidden="true"><i style="width:${s.o/s.n*100}%"></i><i style="width:${s.z/s.n*100}%"></i></span>`:''}<span class="num"${d?` aria-label="správně ${s.o} z ${s.n}"`:''}>${d?s.o+' / ':''}${s.n}</span></a></li>`};
 const chyby=()=>Object.keys(S.p).filter(id=>Q[id]&&!S.p[id].o).sort((a,b)=>S.p[a].t-S.p[b].t);
 const roky=()=>{const r=D.testy.map(t=>t.id.slice(0,4)).sort(),a=r[0],b=r[r.length-1];return a===b?a:a+'–'+b};
+const uplne=()=>D.testy.filter(t=>t.ulohy.length===32);
 function prehled(){
   const s=stat(Object.keys(Q)),x=S.sess,roz=x&&!x.konec&&x.key.startsWith('typ-')&&TY[x.key.slice(4)]&&Object.keys(x.od).length;
-  app.innerHTML=`<div class="str"><div class="uvod"><h1>Čeština k&nbsp;maturitě</h1><p class="num celek">${s.o||s.z?`Správně máte ${s.o} z ${ul(s.n)}`:ul(s.n)+(D.ukazka?' na ukázku':' z testů CERMAT '+roky())}</p></div>
-  <nav class="volby" aria-label="Začít">${roz?`<a class="hl siroke" href="#${x.key}">${esc(TY[x.key.slice(4)].nazev)}<span>Pokračovat úlohou ${x.i+1} z ${x.ids.length}</span></a>`:''}<a class="${roz?'':'hl siroke'}" href="#mix">Náhodná směs<span>${ul(Math.min(20,s.n))}</span></a>${s.z?`<a href="#chyby">Opakovat chyby<span>${ul(s.z)}</span></a>`:''}${D.ukazka?'':`<a class="${!roz===!s.z?'siroke':''}" href="#testy">${S.test?`Rozdělaný test<span>zbývá ${cas(LIMIT-S.test.s)}</span>`:'Celý test<span>85 minut</span>'}</a>`}</nav>
-  <div class="skupiny">${SK.map(g=>`<section class="skup"><h2>${esc(g)}</h2><ul>${D.typy.filter(t=>t.skup===g).map(typRadek).join('')}</ul></section>`).join('')}</div>
-  <footer class="pata">${D.ukazka?'<p>Úlohy v ukázce jsou vymyšlené.</p>':`<p>Zadání a klíče jsou z testů CERMAT. Vysvětlení napsala umělá inteligence, od roku 2019 podle oficiálních komentářů; když vám některé nesedí, platí klíč.</p><p>Jen pro osobní přípravu, testy se nesmějí dál šířit.</p>`}</footer></div>`;
+  app.innerHTML=`<div class="str"><div class="hlavicka"><div class="uvod"><h1>Čeština k&nbsp;maturitě</h1><p class="num celek">${s.o||s.z?`Správně máte ${s.o} z ${ul(s.n)}`:ul(s.n)+(D.ukazka?' na ukázku':D.prompt?'':' z testů CERMAT '+roky())}</p></div>
+  ${D.prompt?'<a class="sprava" href="#nahrat">Přidat nebo odebrat test</a>':''}</div>
+  ${D.prompt?D.testy.filter(t=>t.ulohy.length<32&&t.id!==D.priklad.id).map(t=>`<p class="tl">${esc(t.nazev)} – chybí úlohy ${chybejici(t)}.</p>`).join(''):''}
+  <nav class="volby" aria-label="Začít">${roz?`<a class="hl siroke" href="#${esc(x.key)}">${esc(TY[x.key.slice(4)].nazev)}<span>Pokračovat úlohou ${x.i+1} z ${x.ids.length}</span></a>`:''}<a class="${roz?'':'hl siroke'}" href="#mix">Náhodná směs<span>${ul(Math.min(20,s.n))}</span></a>${s.z?`<a href="#chyby">Opakovat chyby<span>${ul(s.z)}</span></a>`:''}${!uplne().length?'':`<a class="${!roz===!s.z?'siroke':''}" href="#testy">${S.test?`Rozdělaný test<span>zbývá ${cas(LIMIT-S.test.s)}</span>`:'Celý test<span>85 minut</span>'}</a>`}</nav>
+  <div class="skupiny">${SK.map(g=>`<section class="skup"><h2>${esc(g)}</h2><ul>${D.typy.filter(t=>t.skup===g&&TY[t.id].ids.length).map(typRadek).join('')}</ul></section>`).join('')}</div>
+  <footer class="pata">${D.prompt?'<p>Vysvětlení z chatu mohou obsahovat chyby. Odpovědi ověřte v klíči. Testy CERMATu dál nešiřte.</p>':D.ukazka?'<p>Úlohy v ukázce jsou vymyšlené.</p>':`<p>Zadání a klíče jsou z testů CERMAT. Vysvětlení napsala umělá inteligence, od roku 2019 podle oficiálních komentářů; když vám některé nesedí, platí klíč.</p><p>Jen pro osobní přípravu, testy se nesmějí dál šířit.</p>`}</footer></div>`;
   obyc();
 }
 
@@ -415,7 +434,7 @@ function kresliDril(skok=true){
   const s=S.sess,naz=s.key.startsWith('typ-')?TY[s.key.slice(4)].nazev:nadpisy[s.key];
   if(s.konec){
     const h=s.ids.filter(id=>s.od[id]?.hot),o=h.filter(id=>s.od[id].ok).length,z=h.filter(id=>!s.od[id].ok);
-    app.innerHTML=lista('prehled',esc(naz))+`<div class="str uzke"><section><p class="skore num">${o}<small> z ${h.length} správně</small></p><p class="velke">${h.length?z.length?`${ul(z.length)} ${z.length>1&&z.length<5?'zůstávají':'zůstává'} v opakování chyb.`:'':'Zatím jste neodpověděli na žádnou úlohu.'}</p><div class="akce">${z.length?'<button class="btn hl" data-a="znovuzle">Zopakovat chybné</button>':''}<button class="btn${z.length?'':' hl'}" data-a="znovu">${s.key==='mix'?'Dalších 20 úloh':'Projít znovu od začátku'}</button><a class="btn" href="#prehled">Vybrat jiný typ</a></div></section></div>`;
+    app.innerHTML=lista('prehled',esc(naz))+`<div class="str uzke"><section><p class="skore num">${o}<small> z ${h.length} správně</small></p><p class="velke">${h.length?z.length?`${ul(z.length)} ${z.length>1&&z.length<5?'zůstávají':'zůstává'} v opakování chyb.`:'':'Zatím jste neodpověděli na žádnou úlohu.'}</p><div class="akce">${z.length?'<button class="btn hl" data-a="znovuzle">Zopakovat chybné</button>':''}<button class="btn${z.length?'':' hl'}" data-a="znovu">${s.key==='mix'?'Další směs':'Projít znovu od začátku'}</button><a class="btn" href="#prehled">Vybrat jiný typ</a></div></section></div>`;
     return obyc()}
   const id=s.ids[s.i],q=Q[id],x=s.od[id]||{},hot=!!x.hot,r=hot?hodnot(q,x.a):null,posl=s.i===s.ids.length-1;
   const st=id=>stavP(s.od[id]?.hot?(s.od[id].ok?1:0):s.key.startsWith('typ-')?S.p[id]?.o:null);
@@ -435,11 +454,11 @@ const LIMIT=85*60;
 function testy(){
   app.innerHTML=lista('prehled','Celý test')+`<div class="str uzke"><section><p class="velke">32 úloh, 50 bodů, 85 minut. Uspějete od 22 bodů.</p><p class="tl">I starší ročníky se bodují podle dnešních pravidel.</p></section>
   ${S.test?`<div class="hlas"><p>Rozdělaný test: ${esc(T[S.test.t].nazev)}, zbývá ${cas(LIMIT-S.test.s)}.</p><div class="akce"><a class="btn hl" href="#test-${S.test.t}">Pokračovat</a></div></div>`:''}
-  <div class="roky">${[...new Set(D.testy.map(t=>t.id.slice(0,4)))].map(r=>`<section class="rok"><h2>${r}</h2><div class="t">${D.testy.filter(t=>t.id.startsWith(r)).sort((a,b)=>'pjmi'.indexOf(a.id[4])-'pjmi'.indexOf(b.id[4])).map(t=>`<a href="#test-${t.id}">${{i:'Ilustrační',j:'Jaro',p:'Podzim',m:'Mimořádný'}[t.id[4]]}${S.ex[t.id]?`<span class="num">${S.ex[t.id].b} b.</span>`:''}</a>`).join('')}</div></section>`).join('')}</div></div>`;obyc()}
+  <div class="roky">${[...new Set(uplne().map(t=>t.id.slice(0,4)))].map(r=>`<section class="rok"><h2>${r}</h2><div class="t">${uplne().filter(t=>t.id.startsWith(r)).sort((a,b)=>'pjmi'.indexOf(a.id[4])-'pjmi'.indexOf(b.id[4])).map(t=>`<a href="#test-${t.id}">${{i:'Ilustrační',j:'Jaro',p:'Podzim',m:'Mimořádný'}[t.id[4]]}${S.ex[t.id]?`<span class="num">${S.ex[t.id].b} b.</span>`:''}</a>`).join('')}</div></section>`).join('')}</div></div>`;obyc()}
 const cas=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
 let nahled=null;                             // odevzdaný test k prohlížení
 function test(t){
-  if(!T[t])return location.replace('#testy');
+  if(T[t]?.ids?.length!==32)return location.replace('#prehled');
   if(nahled?.t===t)return kresliNahled();
   if(S.test?.t===t)return kresliTest();
   const e=S.ex[t];
@@ -463,7 +482,7 @@ function kresliNahled(skok=true){
     const zt={};ids.forEach(id=>{const q=Q[id],m=q.body-n.r[id].b;if(m)zt[q.typ]=(zt[q.typ]||0)+m});
     app.innerHTML=lista('testy',esc(T[n.t].nazev))+`<div class="str uzke"><section><p class="skore num ${n.b>=22?'ok':'zle'}">${n.b}<small> z 50 bodů</small></p><p class="velke">${n.vyprselo?'Čas vypršel. ':''}${n.b>=22?'Na úspěch to stačí.':'K úspěchu chybí '+bodu(22-n.b)+'.'} Čas ${cas(n.s)}.</p><div class="akce"><a class="btn hl" href="#testy">Vybrat jiný test</a><button class="btn" data-a="start" data-v="${n.t}">Zkusit znovu</button></div></section>
     <section><h2>Projít úlohy</h2>${mrizHtml(ids,-1,st)}</section>
-    ${Object.keys(zt).length?`<section><h2>Kde jste ztratili body</h2><ul>${Object.entries(zt).sort((a,b)=>b[1]-a[1]).map(([t,m])=>`<li><a class="typ" href="#typ-${t}"><span>${esc(TY[t].nazev)}</span><span class="num">−${m}</span></a></li>`).join('')}</ul></section>`:''}</div>`;return obyc()}
+    ${Object.keys(zt).length?`<section><h2>Kde jste ztratili body</h2><ul>${Object.entries(zt).sort((a,b)=>b[1]-a[1]).map(([t,m])=>`<li><a class="typ" href="#typ-${esc(t)}"><span>${esc(TY[t].nazev)}</span><span class="num">−${m}</span></a></li>`).join('')}</ul></section>`:''}</div>`;return obyc()}
   const q=Q[ids[n.i]];
   obrazovka({q,a:n.od[q.id],hot:true,r:n.r[q.id],kam:'testy',nadpis:esc(T[n.t].nazev),ids,i:n.i,st,skok,
     tlac:`<button class="btn" data-a="souhrn">Výsledek</button>${n.i<31?'<button class="btn hl" data-a="daln">Další</button>':''}`});
@@ -567,7 +586,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)retu
   if(a.t){a.t=a.t.filter(x=>x[0]!==i||x[1]!==j);const v=new Set(a.t.map(x=>x[2]));$$('.w').forEach(w=>w.classList.toggle('x',v.has(+w.dataset.n)))}
   c.set(a);uloz();const v=$('[data-a=vyhod]');if(v)v.disabled=vyplneno(c.q,a)!==1});
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||$('dialog[open]'))return;const t=e.target;
+  if(!D||$('.import')||e.ctrlKey||e.metaKey||e.altKey||$('dialog[open]'))return;const t=e.target;
   if(t.dataset?.a==='slovo'){const w=[...$$('.w')],i=w.indexOf(t);
     if(e.key==='Enter'||e.key===' '){e.preventDefault();return pis(t)}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();return w[i+(e.key==='ArrowRight'?1:-1)]?.focus()}}
@@ -583,19 +602,44 @@ if(window.visualViewport){const u=()=>document.documentElement.style.setProperty
 let SK=[];
 function kresli(){
   const h=location.hash.slice(1);pise=null;
-  if(h.startsWith('typ-')&&TY[h.slice(4)]||h==='mix'||h==='chyby')dril(h);
+  if(!D)return;
+  if(D.prompt&&(!D.testy.length||h==='nahrat'))return sprava();
+  if(h.startsWith('typ-')&&TY[h.slice(4)]?.ids?.length||h==='mix'||h==='chyby')dril(h);
   else if(h==='testy')testy();else if(h.startsWith('test-'))test(h.slice(5));
   else prehled()}
+/* nahrani */
+function indexuj(){
+  const stare=Q;
+  Q={};T={};TY={};nahled=null;
+  D.typy.forEach(t=>TY[t.id]={...t,ids:[]});
+  D.testy.sort((a,b)=>b.id.localeCompare(a.id));
+  for(const t of D.testy){
+    if(!/^\d{4}[ijmp]$/.test(t.id)||typeof t.id!=='string')throw Error('Neplatné id testu.');
+    const ids=[];
+    T[t.id]={...t,ids};
+    for(const q of t.ulohy){
+      if(!Number.isInteger(q.c)||!Object.hasOwn(TY,q.typ))throw Error('Neplatné číslo nebo typ úlohy.');
+      const id=t.id+'-'+q.c;
+      Q[id]={...q,id,t:t.id};
+      ids.push(id);TY[q.typ].ids.push(id);
+      if(stare[id]&&JSON.stringify(stare[id])!==JSON.stringify(Q[id])){
+        if(S.sess)delete S.sess.od[id];
+        if(S.test)delete S.test.od[id];
+      }
+    }
+  }
+  SK=[...new Set(D.typy.filter(t=>TY[t.id].ids.length).map(t=>t.skup))];
+  if(S.test&&T[S.test.t]?.ids.length!==32)S.test=null;
+  if(S.sess&&S.sess.ids.some(id=>!Q[id]))S.sess=null;
+}
 addEventListener('hashchange',kresli);
 (async()=>{
   try{const v=$('#data').textContent.trim();D=v?JSON.parse(v):await(await fetch('data.json')).json()}
   catch{app.innerHTML='<div class="str"><p>Úlohy se nepodařilo načíst. Zkontrolujte připojení a otevřete stránku znovu.</p></div>';return}
-  D.typy.forEach(t=>TY[t.id]={...t,ids:[]});
-  
-  D.testy.forEach(t=>{T[t.id]={...t,ids:t.ulohy.map(q=>{q.t=t.id;q.id=t.id+'-'+q.c;Q[q.id]=q;TY[q.typ].ids.push(q.id);return q.id})}});
-  D.typy=D.typy.filter(t=>TY[t.id].ids.length);SK=[...new Set(D.typy.map(t=>t.skup))];
-  if(S.test&&!T[S.test.t])S.test=null;
-  const start=o=>{nacti(o);kresli();sync()};
+  if(D.prompt){
+    try{D.testy=await databaze()}catch{dbTesty=null}
+  }
+  const start=o=>{nacti(o);indexuj();kresli();sync()};
   const hot=window.claude?.hot;if(hot?.ready){hot.snapshot?.(()=>S);hot.ready(start)}else start();
 })();
 </script>

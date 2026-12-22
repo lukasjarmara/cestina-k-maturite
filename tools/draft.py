@@ -1,4 +1,7 @@
 """python3 tools/draft.py  -> z src/rich/ udělá hrubý převod draft/<test>.json: texty, zadání, možnosti a odpovědi z klíče"""
+import sys
+for stream in (sys.stdout,sys.stderr):
+    if stream: stream.reconfigure(encoding='utf-8')
 import re,json,glob,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.makedirs('draft',exist_ok=True)
 strip=lambda s:re.sub(r'</?[biu]>','',s)
@@ -22,7 +25,7 @@ def join(lines,keep=None):
         else: out+=' '+s
     out=tidy(out); return re.sub(r'[ ]{2,}',' ',out).strip()
 def parse(t):
-    raw=open(f'src/rich/{t}_test.txt').read().replace('Ɣ','•'); raw=re.sub('[\u00a0\u2000-\u200a\u202f]',' ',re.sub('[\x00-\x08\u200b\u00ad]','',raw)); raw=raw[raw.index('STRANA 2 ='):]
+    raw=open(f'src/rich/{t}_test.txt',encoding='utf-8').read().replace('Ɣ','•'); raw=re.sub('[\u00a0\u2000-\u200a\u202f]',' ',re.sub('[\x00-\x08\u200b\u00ad]','',raw)); raw=raw[raw.index('STRANA 2 ='):]
     lines=[l for l in raw.split('\n')[1:] if strip(l).strip() and 'STRANA' not in l and 'ZKONTROLUJTE' not in l and 'zjišťování výsledků' not in l and not strip(l).strip().startswith('©')]
     texty=[];ul=[];mode=None;pts=None;cur=None
     for l in lines:
@@ -52,7 +55,7 @@ def parse(t):
     # klic
     key={}
     for kf in glob.glob(f'src/rich/{t}_klic*.txt'):
-        for l in re.sub('[\u00a0\u2000-\u200a\u202f]',' ',strip(open(kf).read())).replace('\t',' ').split('\n'):
+        for l in re.sub('[\u00a0\u2000-\u200a\u202f]',' ',strip(open(kf,encoding='utf-8').read())).replace('\t',' ').split('\n'):
             m=re.match(r'^\s*(\d{1,2}(?:\.\d)?)\s+([A-F]|ANO|NE)(\s|$)',l)
             if m: key.setdefault(m[1],m[2][0] if m[2] in('ANO','NE') else m[2])
     J={'test':t,'texty':[],'ulohy':[]}
@@ -85,7 +88,7 @@ def parse(t):
         else: q['odp']=[]
         q['vysv']=''
         J['ulohy'].append(q)
-    json.dump(J,open(f'draft/{t}.json','w'),ensure_ascii=False,indent=1)
+    json.dump(J,open(f'draft/{t}.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     miss=[q['c'] for q in J['ulohy'] if q['forma'] in('vyber',) and not q['odp'] or q['forma'] in('an','prirad') and any(not p['odp'] for p in q['pod']) or q['forma']=='serad' and None in q['odp']]
     from collections import Counter
     print(t,len(ul),'b',sum(u['body'] for u in ul),dict(Counter(q['forma'] for q in J['ulohy'])),'texty',len(texty),'bez klice',miss)

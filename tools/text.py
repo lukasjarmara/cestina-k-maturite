@@ -1,4 +1,7 @@
 """python tools/text.py  (potřebuje pymupdf) -> src/pdf/*.pdf převede na text se značkami <b> <i> <u> do src/rich/ a na obrázky stran do src/img/"""
+import sys
+for stream in (sys.stdout,sys.stderr):
+    if stream: stream.reconfigure(encoding='utf-8')
 import os,re,glob
 import pymupdf as fitz
 from concurrent.futures import ProcessPoolExecutor
