@@ -233,6 +233,7 @@ function sprava(){
     <div id="chyba" role="alert"></div>
     <p class="tl">Nahrané testy zůstanou jen v tomto prohlížeči.</p>
     ${ma?`<section><h2>Nahrané testy</h2>${D.testy.map(t=>`<div class="radek"><div>${esc(t.nazev)}<p class="tl">${chybejici(t)?'Chybí úlohy '+chybejici(t):ul(t.ulohy.length)}</p></div><button class="btn" data-id="${esc(t.id)}" aria-label="Odebrat ${esc(t.nazev)}">Odebrat</button></div>`).join('')}</section>`:'<button class="btn" id="ukazka">Vyzkoušet vymyšlené úlohy</button>'}
+    <footer class="pata"><p>Vytvořil <a href="https://jarmara.me/cs">Lukáš Jarmara</a></p></footer>
   </div>`;
   obyc();
   const chyba=$('#chyba'),pole=$('#soubory'),vyber=$('#vyber'),pdf=$('#pdf'),cil=$('#vyberpdf');
